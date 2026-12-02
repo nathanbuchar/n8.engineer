@@ -21,6 +21,7 @@
   animation-name: hop;
   animation-duration: 0.4s;
   animation-delay: 0s;
+  background-color: transparent;
 }
 
 .pigeon-button .pigeon img {
@@ -69,15 +70,22 @@
 
 .pigeon-button .bird-blurb {
   position: absolute;
-  left: 16px;
-  top: -24px;
-  background: #FFF;
+  left: 18px;
+  top: -36px;
+  background: var(--emphasis);
+  height: fit-content;
   padding: 2px 8px;
   line-height: 22px;
   text-wrap: nowrap;
   animation: float 2s ease-in-out infinite, fadeIn 1s ease-out;
   font-size: smaller;
   font-style: italic;
+  color: var(--primary);
+}
+
+.pigeon-button .bird-blurb a {
+  color: var(--primary);
+  text-decoration: underline;
 }
 
 .pigeon-button .bird-blurb::before {
@@ -87,7 +95,7 @@
   bottom: -5px;
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
-  border-top: 6px solid white;
+  border-top: 6px solid var(--emphasis);
 }
 
 @keyframes fadeIn {

@@ -1,41 +1,47 @@
-html, body {
-  font-family: "Inconsolata", monospace;
-  font-size: 14px;
-  line-height: 24px;
+html {
+  font-size: 77%;
+}
+
+body {
+  font-family: "Fira Mono", monospace;
+  line-height: 1.75;
   color: var(--text);
   background: var(--primary);
   margin: 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  color: var(--emphasis);
-  font-size: 14px;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--secondary);
+  font-size: 1em;
   text-align: left;
   margin-top: 32px;
+  letter-spacing: 0.75px;
 }
 
 strong {
-  color: var(--emphasis);
+  color: var(--secondary);
 }
 
 a {
   color: var(--secondary);
-  text-decoration: underline;
-  text-decoration-style: solid;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-decoration: none;
 }
 
 a:hover {
   color: #903e36;
-
+  background-color: var(--emphasis);
+  color: var(--primary);
 }
 
 hr {
   border: none;
   height: 0;
-  border-top: 1.5px dotted var(--subheading);
+  border-top: 1.5px dotted var(--tertiary);
   margin: 48px 0;
 }
 
@@ -53,13 +59,13 @@ table {
 table th,
 table td {
   padding: 4px 6px;
-  border: 1px dotted var(--subheading);
+  border: 1px dotted var(--tertiary);
   text-align: initial;
   hyphens: none;
 }
 
 blockquote {
-  border-left: 4px solid var(--subheading);
+  border-left: 4px solid var(--tertiary);
   padding-left: 16px;
   margin: 24px 0;
   font-style: italic;
@@ -83,7 +89,7 @@ eqn {
 
 eq,
 eqn {
-  font-size: 14px
+  font-size: 1em;
 }
 
 eqn {
@@ -94,7 +100,7 @@ pre {
   margin: 24px 0;
   padding: 12px 16px;
   overflow-x: auto;
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: color-mix(in srgb, #000, var(--tertiary) 50%);
 }
 
 pre code {
@@ -106,45 +112,12 @@ pre code {
 
 code {
   padding: 2px 4px;
-  background-color: rgba(0, 0, 0, 0.1);
-  font-size: 14px;
-  font-family: "Inconsolata", monospace;
+  background-color: color-mix(in srgb, #000, var(--tertiary) 50%);
+  font-size: 0.93em;
+  font-family: "Fira Mono", monospace;
 }
 
-.footnotes {
-  font-size: small;
-  line-height: 1.35rem;
-}
-
-.footnote-ref {
-  position: relative;
-  font-size: small;
-}
-
-.footnote-ref:hover .footnote-snippet {
-  display: block;
-}
-
-.footnote-ref a:hover {
-  text-decoration: underline;
-}
-
-.footnote-item a {
-  /* text-decoration: underline; */
-  word-break: break-all;
-}
-
-.footnote-backref {
-  text-decoration: none !important;
-}
-
-@media (max-width: 768px) {
-  html, body {
-    font-size: 15px;
-    line-height: 25px;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-size: 15px;
-  }
+::selection {
+  background-color: var(--secondary);
+  color: var(--primary);
 }

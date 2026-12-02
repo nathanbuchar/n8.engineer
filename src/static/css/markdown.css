@@ -1,0 +1,60 @@
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  text-transform: uppercase;
+}
+
+.markdown h1::before {
+  content: "# ";
+}
+
+.markdown h2::before {
+  content: "## ";
+}
+
+.markdown h3::before {
+  content: "### ";
+}
+
+.markdown a::before {
+  content: "[";
+}
+
+.markdown a:after {
+  content: "]";
+}
+
+.markdown p {
+  margin-block: 14px;
+}
+
+.markdown .footnotes p {
+  font-size: smaller;
+  line-height: 1.35rem;
+}
+
+.markdown .footnote-ref {
+  position: relative;
+  font-size: smaller;
+}
+
+.markdown .footnote-ref a::before,
+.markdown .footnote-ref a:after {
+  content: "";
+}
+
+.markdown .footnote-ref:hover .footnote-snippet {
+  display: block;
+}
+
+.markdown .footnote-ref a:hover {
+  text-decoration: underline;
+}
+
+.markdown .footnote-item a {
+  word-break: break-all;
+}
+
+.markdown .footnote-backref {
+  text-decoration: none !important;
+}

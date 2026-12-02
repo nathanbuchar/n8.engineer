@@ -2,9 +2,6 @@
   <ol>
     {% for post in posts %}
       <li>
-        <time datetime="{{ post.fields.date | dateToUTC }}">
-          {{ post.fields.date }}
-        </time>
         <div>
           <a href="{{ post.fields.url }}">
             {% if post.fields.pinned %}
@@ -15,6 +12,9 @@
             {{ post.fields.title }}
           </a>
         </div>
+        <time datetime="{{ post.fields.date | dateToUTC }}">
+          {{ post.fields.date }}
+        </time>
       </li>
     {% endfor %}
     {% if showMore %}

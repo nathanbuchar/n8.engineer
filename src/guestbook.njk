@@ -1,11 +1,17 @@
 {% extends "layout.njk" %}
 
+{% from "macros/markdown.njk" import markdown %}
+
 {% set url = "/guestbook" %}
 {% set title = "Guestbook" %}
 
 {% block content %}
   <div class="page">
-    <h2>Say hi</h2>
+    {% call markdown() %}
+      <h1>
+        Say hi
+      </h1>
+    {% endcall %}
     {% include "parts/comments.njk" %}
   </div>
 {% endblock %}

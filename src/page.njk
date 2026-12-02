@@ -1,8 +1,10 @@
 {% extends "layout.njk" %}
 
+{% from "macros/markdown.njk" import markdown %}
+
 {% block extraHead %}
   {% if markdownUrl %}
-    <link rel="alternate" type="text/markdown" href="{{ markdownUrl }}" title="{{ title }}" />
+    <link rel="alternate" type="text/markdown" href="{{markdownUrl}}" title="{{title}}" />
   {% endif %}
 {% endblock %}
 
@@ -11,21 +13,30 @@
     {% if title %}
       <header>
         <div class="title">
-          <h1>
-            {{ title }}{% if blogPost -%}<sup class="md"><a title="Markdown version" href="{{ url }}.md">[.md]</a></sup>{%- endif %}
-          </h1>
+          {% call markdown() %}
+            <h1>
+              {{ title }}
+              {%- if blogPost -%}
+                <sup class="md"><a title="Markdown version" href="{{ url }}.md">.md</a></sup>
+              {% endif %}
+            </h1>
+          {% endcall %}
         </div>
-        {% if date %}
-          <time datetime="{{ date }}">
-            {{ date }}
-          </time>
-        {% endif %}
+        <div class="meta">
+          {%- if date -%}
+            <time datetime="{{ date }}">
+              {{- date -}}
+            </time>
+          {%- endif -%}
+        </span>
       </header>
     {% endif %}
     {% if hero %}
-      <img src="{{ hero.fields.file.url }}" />
+      <img src="{{hero.fields.file.url}}" />
     {% endif %}
-    {{ content | markdown | safe }}
+    {% call markdown() %}
+      {{ content | markdown | safe }}
+    {% endcall %}
     {% if allowComments %}
       <div class="comments">
         <hr>

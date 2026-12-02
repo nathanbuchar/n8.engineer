@@ -1,28 +1,17 @@
 :root {
-  --light-primary: #FFB29B;
-  --light-secondary: #000000;
-  --light-text: #262611;
-  --light-emphasis: #201515;
-  --light-subheading: #C67860;
-
-  /* --dark-primary: #201515;
-  --dark-secondary: #bf5d54;
-  --dark-emphasis: #ceb5b5;
-  --dark-text: #bf9d9d;
-  --dark-subheading: #6e4440; */
+  --dark-primary: #000;
+  --dark-secondary: #c8c8c8;
+  --dark-tertiary: #333;
+  --dark-text: #888;
+  --dark-emphasis: #fff;
 }
 
 :root {
-  --primary: var(--light-primary);
-  --secondary: var(--light-secondary);
-  --text: var(--light-text);
-  --emphasis: var(--light-emphasis);
-  --subheading: var(--light-subheading);
-
-  /* --inverse-primary: var(--dark-primary);
-  --inverse-emphasis: var(--dark-emphasis);
-  --inverse-text: var(--dark-text);
-  --inverse-subheading: var(--dark-subheading); */
+  --primary: var(--dark-primary);
+  --secondary: var(--dark-secondary);
+  --tertiary: var(--dark-tertiary);
+  --text: var(--dark-text);
+  --emphasis: var(--dark-emphasis);
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -31,11 +20,5 @@
     --secondary: var(--dark-secondary);
     --text: var(--dark-text);
     --emphasis: var(--dark-emphasis);
-    --subheading: var(--dark-subheading);
-
-    --inverse-primary: var(--light-primary);
-    --inverse-emphasis: var(--light-emphasis);
-    --inverse-text: var(--light-text);
-    --inverse-subheading: var(--light-subheading);
   }
 } */

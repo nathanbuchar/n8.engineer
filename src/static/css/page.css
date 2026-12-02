@@ -1,5 +1,5 @@
 .page {
-  margin-block-start: 32px;
+  margin-block-start: 24px;
 }
 
 @media screen and (max-width: 768px) {
@@ -8,23 +8,31 @@
   }
 }
 
+.page > .markdown:first-child > :first-child {
+  margin-block-start: 0;
+}
+
 .page header {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  column-gap: 32px;
+  flex-direction: column;
+}
+
+.page header .title sup {
+  font-weight: normal;
+}
+
+.page header .meta {
+  display: flex;
+  flex-direction: row;
+}
+
+.page header .meta *:not(:last-child)::after {
+  content: "/";
+  padding-inline: 1ch;
 }
 
 .page header h1 {
   margin: 0;
-}
-
-.page header h1 {
-  display: inline-block;
-}
-
-.page .md {
-/*  font-size: smaller;*/
 }
 
 .page .md svg {
@@ -45,6 +53,10 @@
   margin-block-end: 32px;
 }
 
+.page .posts {
+  margin-top: 32px;
+}
+
 .page .posts ol {
   list-style-type: none;
   padding: 0;
@@ -54,7 +66,7 @@
   padding-bottom: 24px;
   text-align: left;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   column-gap: 16px;
 }
 

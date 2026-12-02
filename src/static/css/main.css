@@ -3,20 +3,22 @@
 }
 
 #wrapper {
-  max-width: 544px;
+  max-width: 600px;
   min-width: 320px;
   hyphens: auto;
-  padding: 10vh 32px 32px;
+  padding: 6vh 32px;
   margin: 0 auto;
   text-wrap: pretty;
 }
 
 #main {
   margin-block: 32px 0;
+  border: 1px solid var(--tertiary);
+  padding: 24px;
 }
 
 footer {
-  margin: 72px 0 0;
+  margin: 48px 0 0;
   text-align: center;
   font-size: smaller;
 }
@@ -27,10 +29,12 @@ footer {
 
 @media screen and (max-width: 768px) {
   #wrapper {
-    padding: 48px 16px 32px;
+    padding: 32px 20px 32px;
   }
 
   #main {
     margin-block: 24px 0;
+    border: none;
+    padding: 0;
   }
 }

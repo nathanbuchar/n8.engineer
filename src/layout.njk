@@ -13,8 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/github.css" title="light" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/github-dark.css" title="dark" disabled />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/github-dark.css" title="dark" />
     <link rel="stylesheet" href="/css/styles.css" />
     <script type="module" src="/js/main.js"></script>
 
@@ -34,30 +33,49 @@
   <body id="top">
     <div id="wrapper">
       <main id="main">
-        <div class="pigeon-button">
-          <a href="/" class="pigeon" title="Go home">
-            <img src="/img/pigeon-1024.gif" />
-          </a>
-          <span class="bird-blurb">
-            {% if blurbs.length > 0 %}
-              {{ blurbs[0].fields.content | markdownInline | safe }}
-            {% else %}
-              <a href="/guestbook">Say hi</a>⁓
-            {% endif %}
-          </span>
-        </div>
+        {% set here = (url | replace('/', '')) if url else none %}
+        <header class="site-header">
+          <div class="pigeon-button">
+            <a href="/" class="pigeon" title="Go home">
+              <img src="/img/pigeon-1024.gif" />
+            </a>
+            <span class="bird-blurb">
+              {% if blurbs.length > 0 %}
+                {{ blurbs[0].fields.content | markdownInline | safe }}
+              {% else %}
+                <a href="/guestbook">Say hi</a>⁓
+              {% endif %}
+            </span>
+          </div>
+          <nav class="site-nav" aria-label="Site">
+            <button type="button" class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav-links" aria-label="Menu">
+              <span class="site-nav__icon" aria-hidden="true"></span>
+            </button>
+            <ul id="site-nav-links">
+              <li><a href="/" {% if here == '' %}aria-current="page"{% endif %}>Home</a></li>
+              <li><a href="/journal" {% if here == 'journal' or blogPost %}aria-current="page"{% endif %}>Journal</a></li>
+              <li><a href="/guestbook" {% if here == 'guestbook' %}aria-current="page"{% endif %}>Guestbook</a></li>
+              <li><a href="/contact" {% if here == 'contact' %}aria-current="page"{% endif %}>Contact</a></li>
+            </ul>
+          </nav>
+        </header>
         {% block content %}
           {# Page content goes here. #}
         {% endblock %}
       </main>
       {% if url !== '/' %}
-        <footer class="footer">
-          <span>
-            <a href="javascript:window.history.back()">[← back]</a>
-          </span>
-          <span>
-            <a href="#top">[top]</a>
-          </span>
+        <footer class="site-footer">
+          <div>
+            <span>
+              <a href="javascript:window.history.back()">[&lt;- back]</a>
+            </span>
+            <span>
+              <a href="#top">[top]</a>
+            </span>
+          </div>
+          <br />
+          <div>Copyright (c) 2016–{{ env.currentYear }} <a href="/contact">[Nate Meyer]</a></div>
+          <div>Built by a human</div>
         </footer>
       {% endif %}
     </div>
