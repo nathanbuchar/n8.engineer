@@ -1,11 +1,3 @@
-.page {
-  margin-block-start: 32px;
-}
-
-.page > .markdown:first-child > :first-child {
-  margin-block-start: 0;
-}
-
 .page header {
   display: flex;
   flex-direction: column;
@@ -23,10 +15,6 @@
 .page header .meta *:not(:last-child)::after {
   content: "/";
   padding-inline: 1ch;
-}
-
-.page header h1 {
-  margin: 0;
 }
 
 .page .md svg {
