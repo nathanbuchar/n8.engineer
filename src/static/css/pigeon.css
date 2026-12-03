@@ -1,5 +1,10 @@
+.pigeon {
+  margin-block: 24px;
+}
+
 .pigeon-button {
   position: relative;
+  margin: 0 auto;
 }
 
 .pigeon-button .pigeon {
@@ -24,11 +29,9 @@
   background-color: transparent;
 }
 
-.pigeon-button .pigeon img {
-  margin: -12px;
-
-  /* Nice big 'ol hit box */
-  padding: 12px;
+.pigeon-button .pigeon-image {
+  margin: 0;
+  width: 48px;
 }
 
 @keyframes hop {
@@ -70,8 +73,8 @@
 
 .pigeon-button .bird-blurb {
   position: absolute;
-  left: 18px;
-  top: -36px;
+  left: 6px;
+  top: -48px;
   background: var(--emphasis);
   height: fit-content;
   padding: 2px 8px;

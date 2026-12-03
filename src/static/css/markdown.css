@@ -4,26 +4,6 @@
   text-transform: uppercase;
 }
 
-.markdown h1::before {
-  content: "# ";
-}
-
-.markdown h2::before {
-  content: "## ";
-}
-
-.markdown h3::before {
-  content: "### ";
-}
-
-.markdown a::before {
-  content: "[";
-}
-
-.markdown a:after {
-  content: "]";
-}
-
 .markdown p {
   margin-block: 14px;
 }

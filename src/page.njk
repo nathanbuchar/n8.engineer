@@ -15,7 +15,7 @@
         <div class="title">
           {% call markdown() %}
             <h1>
-              {{ title }}
+              {{- title -}}
               {%- if blogPost -%}
                 <sup class="md"><a title="Markdown version" href="{{ url }}.md">.md</a></sup>
               {% endif %}
@@ -34,7 +34,7 @@
     {% if hero %}
       <img src="{{hero.fields.file.url}}" />
     {% endif %}
-    {% call markdown() %}
+    {% call markdown(content) %}
       {{ content | markdown | safe }}
     {% endcall %}
     {% if allowComments %}

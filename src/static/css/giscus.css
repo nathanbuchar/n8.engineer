@@ -192,8 +192,16 @@ main,
   transition: none !important;
 }
 
+.gsc-comment-box-bottom button.link-secondary::before,
+.gsc-comment-box-bottom button.link-secondary::after,
+.gsc-comment-box-buttons .btn::before,
+.gsc-comment-box-buttons .btn::after {
+  content: none;
+}
+
 .gsc-comment-box-buttons button[type="submit"]::after {
-  content: " \21B5"; /* ↵ */
+  padding-left: 1ch;
+  content: "\21B5"; /* ↵ */
   white-space: pre; /* keep the leading space */
 }
 
@@ -293,12 +301,16 @@ main,
   transition: none !important;
 }
 
-.gsc-comment-author-avatar .link-primary::before {
-  content: "@";
-}
-
 .gsc-comment-author-avatar:hover .link-primary {
   text-decoration: underline !important;
+}
+
+.gsc-comment-author-avatar .link-primary::before {
+  content: "[";
+}
+
+.gsc-comment-author-avatar .link-primary::after {
+  content: "]";
 }
 
 /* Links inside comments get the same treatment: [text], inverted on hover.

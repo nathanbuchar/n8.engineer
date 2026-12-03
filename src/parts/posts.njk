@@ -3,13 +3,11 @@
     {% for post in posts %}
       <li>
         <div>
+          {% if post.fields.pinned %}
+            <span class="pinned">★</span>
+          {% endif %}
           <a href="{{ post.fields.url }}">
-            {% if post.fields.pinned %}
-              <span class="pinned">
-                [Pinned]
-              </span>
-            {% endif %}
-            {{ post.fields.title }}
+            {{- post.fields.title -}}
           </a>
         </div>
         <time datetime="{{ post.fields.date | dateToUTC }}">

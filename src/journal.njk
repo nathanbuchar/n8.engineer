@@ -1,7 +1,5 @@
 {% extends "layout.njk" %}
 
-{% from "macros/markdown.njk" import markdown %}
-
 {% set url = "/journal" %}
 {% set title = "Journal" %}
 
@@ -9,11 +7,9 @@
   <div class="page">
     <header>
       <div class="title">
-        {% call markdown() %}
-          <h1>
-            Journal<sup><a title="RSS" href="/rss.xml">rss</a></sup>
-          </h1>
-        {% endcall %}
+        <h1>
+          Journal<sup><a title="RSS" href="/rss.xml">rss</a></sup>
+        </h1>
       </div>
     </header>
     {% set posts = pages | selectByField("blogPost") | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") %}

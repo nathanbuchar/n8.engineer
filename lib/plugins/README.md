@@ -14,7 +14,7 @@ function myPlugin(opts) {
       // Mutate ctx to add data for templates
     },
     
-    async afterBuild(ctx, builder) {
+    async done(ctx, builder) {
       // Runs after all targets are built
       // Used for cleanup, watching, etc.
     }
@@ -43,7 +43,7 @@ async run(ctx) {
 }
 ```
 
-### `afterBuild(ctx, builder)`
+### `done(ctx, builder)`
 
 Called after all targets have been rendered. This is where you:
 - Clean up temporary files
@@ -56,7 +56,7 @@ Called after all targets have been rendered. This is where you:
 
 **Example:**
 ```javascript
-async afterBuild(ctx) {
+async done(ctx) {
   console.log(`Built ${ctx.pages.length} pages`);
   await generateSitemap(ctx.pages);
 }
@@ -159,7 +159,7 @@ function cleanPlugin(dir) {
 ```javascript
 function notifyPlugin(opts) {
   return {
-    async afterBuild(ctx) {
+    async done(ctx) {
       await sendNotification({
         message: `Built ${ctx.pages.length} pages`,
         webhook: opts.webhookUrl,

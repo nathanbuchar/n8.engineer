@@ -1,41 +1,31 @@
 @import "./pigeon.css";
 
-.nav {
-  padding-bottom: 8px;
-}
-
-.nav .nav__list {
-  list-style-type: none;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  column-gap: 12px;
-  padding: 0;
-  margin: 0;
-}
-
-.nav a.active {
-  font-weight: bold;
-}
-
 .site-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   column-gap: 24px;
+  margin-top: -4px;
+}
+
+.site-nav {
+  flex: 1;
+  align-self: flex-start;
+  line-height: normal;
 }
 
 .site-nav ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   column-gap: 1.5ch;
   row-gap: 4px;
   margin: 0;
   padding: 0;
-  margin-top: -4px;
+}
+
+.site-nav li:last-child {
+  margin-left: auto;
 }
 
 .site-nav a {
@@ -78,46 +68,4 @@
   content: "";
   position: absolute;
   inset: -12px;
-}
-
-@media screen and (min-width: 769px) {
-  .site-nav {
-    align-self: flex-start;
-    line-height: normal;
-  }
-}
-
-@media screen and (max-width: 768px) {
-  .site-nav {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-  }
-
-  .site-nav__toggle {
-    display: block;
-  }
-
-  .site-nav ul {
-    display: none;
-    position: absolute;
-    top: calc(100% + 16px);
-    right: 0;
-    z-index: 10;
-    flex-direction: column;
-    align-items: flex-start;
-    row-gap: 8px;
-    padding: 24px 20px;
-    background: var(--primary);
-    border: 1px solid var(--tertiary);
-  }
-
-  .site-nav.is-open ul {
-    display: flex;
-  }
-
-  .site-nav ul a {
-    white-space: nowrap;
-    color: var(--secondary);
-  }
 }

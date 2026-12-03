@@ -17,10 +17,26 @@ h4,
 h5,
 h6 {
   color: var(--secondary);
-  font-size: 1em;
+  font-size: 0.95em;
   text-align: left;
   margin-top: 32px;
   letter-spacing: 0.75px;
+  text-transform: uppercase;
+}
+
+h1:not(.naked)::before {
+  content: "#";
+  padding-right: 1ch;
+}
+
+h2:not(.naked)::before {
+  content: "##";
+  padding-right: 1ch;
+}
+
+h3:not(.naked)::before {
+  content: "###";
+  padding-right: 1ch;
 }
 
 strong {
@@ -36,6 +52,30 @@ a:hover {
   color: #903e36;
   background-color: var(--emphasis);
   color: var(--primary);
+}
+
+button {
+  font: inherit;
+  color: var(--emphasis);
+  background: none;
+  border: none;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--primary);
+  background-color: var(--emphasis);
+}
+
+a:not(.naked):not(:has(img))::before,
+button:not(.naked):not(:has(img))::before {
+  content: "[";
+}
+
+a:not(.naked):not(:has(img)):after,
+button:not(.naked):not(:has(img)):after {
+  content: "]";
 }
 
 hr {
