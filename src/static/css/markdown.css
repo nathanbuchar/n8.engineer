@@ -1,3 +1,7 @@
+.markdown {
+  hyphens: auto;
+}
+
 .markdown h1,
 .markdown h2,
 .markdown h3 {
@@ -5,12 +9,29 @@
 }
 
 .markdown p {
-  margin-block: 14px;
+  margin: 12px 0;
+}
+
+.markdown svg {
+  display: inline-block;
+  width: 18px;
+  height: auto;
+  vertical-align: middle;
+  margin-top: -1px;
+  color: inherit;
+}
+
+.markdown img,
+.markdown eqn {
+  max-width: 100%;
+  margin: 24px auto;
+  display: block;
 }
 
 .markdown .footnotes p {
   font-size: smaller;
   line-height: 1.35rem;
+  margin: 12px 0;
 }
 
 .markdown .footnote-ref {

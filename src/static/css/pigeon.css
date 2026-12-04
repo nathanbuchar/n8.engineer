@@ -1,16 +1,20 @@
 .pigeon {
-  margin-block: 24px;
+  position: fixed;
+  left: 16px;
+  bottom: 12px;
+  display: inline-block;
 }
 
-.pigeon-button {
-  position: relative;
-  margin: 0 auto;
+@media (max-width: 768px) {
+  .pigeon {
+    display: none;
+  }
 }
 
-.pigeon-button .pigeon {
+.pigeon .pigeon-image {
   display: block;
-  width: 56px;
-  height: 56px;
+  margin: 0;
+  width: 32px;
   animation-name: hop-with-delay;
   animation-duration: calc(0.5s * 7);
   animation-iteration-count: infinite;
@@ -18,20 +22,11 @@
   animation-timing-function: ease-in-out;
 }
 
-.pigeon-button .pigeon:hover,
-.pigeon-button .pigeon:active {
-  display: block;
-  width: 56px;
-  height: 56px;
+.pigeon .pigeon-image:hover,
+.pigeon .pigeon-image:active {
   animation-name: hop;
   animation-duration: 0.4s;
   animation-delay: 0s;
-  background-color: transparent;
-}
-
-.pigeon-button .pigeon-image {
-  margin: 0;
-  width: 48px;
 }
 
 @keyframes hop {
@@ -71,10 +66,10 @@
   }
 }
 
-.pigeon-button .bird-blurb {
+.pigeon .bird-blurb {
   position: absolute;
-  left: 6px;
-  top: -48px;
+  left: 18px;
+  top: -40px;
   background: var(--emphasis);
   height: fit-content;
   padding: 2px 8px;
@@ -86,12 +81,12 @@
   color: var(--primary);
 }
 
-.pigeon-button .bird-blurb a {
+.pigeon .bird-blurb a {
   color: var(--primary);
   text-decoration: underline;
 }
 
-.pigeon-button .bird-blurb::before {
+.pigeon .bird-blurb::before {
   content: "";
   position: absolute;
   left: 4px;

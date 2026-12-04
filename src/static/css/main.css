@@ -3,38 +3,32 @@
 }
 
 #wrapper {
-  max-width: 600px;
+  max-width: 540px;
   min-width: 320px;
-  hyphens: auto;
-  padding: 8vh 32px;
-  margin: 0 auto;
+  margin: 96px auto 64px;
   text-wrap: pretty;
 }
 
-#main {
-  margin-block: 32px 0;
+main {
+  margin: 32px 0;
   border: 1px solid var(--tertiary);
   padding: 24px;
 }
 
-footer {
-  margin: 48px 0 0;
+.site-footer {
+  margin: 48px 0;
   text-align: center;
   font-size: smaller;
 }
 
-.tombstone {
-  margin-top: 48px;
-}
-
 @media screen and (max-width: 768px) {
   #wrapper {
-    padding: 8px 20px 32px;
+    margin: 8px auto 32px;
   }
 
-  #main {
-    margin-block: 24px 0;
+  main {
     border: none;
-    padding: 0;
+    margin: 24px 0;
+    padding: 0 20px;
   }
 }

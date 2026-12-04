@@ -10,48 +10,39 @@
 
 {% block content %}
   <div class="page">
-    {% if title %}
-      <header>
-        <div class="title">
-          {% call markdown() %}
-            <h1>
-              {{- title -}}
-              {%- if blogPost -%}
-                <sup class="md"><a title="Markdown version" href="{{ url }}.md">.md</a></sup>
-              {% endif %}
-            </h1>
-          {% endcall %}
-        </div>
+    <header class="page-header">
+      {% if title %}
+        <h1>
+          {{- title -}}
+          {%- if blogPost -%}
+            <sup><a title="Markdown version" href="{{ url }}.md">.md</a></sup>
+          {% endif %}
+        </h1>
         <div class="meta">
           {%- if date -%}
             <time datetime="{{ date }}">
               {{- date -}}
             </time>
           {%- endif -%}
-        </span>
+        </div>
       </header>
     {% endif %}
     {% if hero %}
-      <img src="{{hero.fields.file.url}}" />
+      <section>
+        <img class="hero" src="{{hero.fields.file.url}}" />
+      </section>
     {% endif %}
-    {% call markdown(content) %}
-      {{ content | markdown | safe }}
-    {% endcall %}
-    {% if allowComments %}
-      <div class="comments">
+    <article>
+      {% call markdown(content) %}
+        {{ content | markdown | safe }}
+      {% endcall %}
+      {% if allowComments %}
         <hr>
-        <h2>Comments</h2>
-        {% include "parts/comments.njk" %}
-      </div>
-    {% endif %}
-    {% if showBlogList %}
-      <hr>
-      <h2>
-        Recent Posts<sup class="rss"><a title="RSS" href="/rss.xml">[rss]</a></sup>
-      </h2>
-      {% set posts = pages | selectByField("blogPost") | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") | batch(5) | first %}
-      {% set showMore = true %}
-      {% include "parts/posts.njk" %}
-    {% endif %}
+        <div class="comments">
+          <h2>Comments</h2>
+          {% include "parts/comments.njk" %}
+        </div>
+      {% endif %}
+    </div>
   </div>
 {% endblock %}

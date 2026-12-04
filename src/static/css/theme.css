@@ -20,6 +20,7 @@ h6 {
   font-size: 0.95em;
   text-align: left;
   margin-top: 32px;
+  margin-bottom: 12px;
   letter-spacing: 0.75px;
   text-transform: uppercase;
 }
@@ -56,7 +57,7 @@ a:hover {
 
 button {
   font: inherit;
-  color: var(--emphasis);
+  color: var(--secondary);
   background: none;
   border: none;
   padding: 0 4px;
@@ -71,11 +72,13 @@ button:hover {
 a:not(.naked):not(:has(img))::before,
 button:not(.naked):not(:has(img))::before {
   content: "[";
+  opacity: 0.4;
 }
 
 a:not(.naked):not(:has(img)):after,
 button:not(.naked):not(:has(img)):after {
   content: "]";
+  opacity: 0.4;
 }
 
 hr {
@@ -87,6 +90,7 @@ hr {
 
 ul,
 ol {
+  margin: 12px 0;
   padding-left: 32px;
 }
 
@@ -115,16 +119,13 @@ blockquote *:not(a) {
   opacity: 0.75;
 }
 
+blockquote blockquote {
+  opacity: 1;
+}
+
 sup,
 sub {
   line-height: 0;
-}
-
-img,
-eqn {
-  max-width: 100%;
-  margin: 24px auto;
-  display: block;
 }
 
 eq,

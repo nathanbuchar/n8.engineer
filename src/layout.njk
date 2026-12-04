@@ -32,27 +32,15 @@
   </head>
   <body id="top">
     <div id="wrapper">
-      <main id="main">
-        {% include "parts/nav.njk" %}
+      <main>
+        {% include "parts/header.njk" %}
         {% include "parts/about.njk" %}
         {% block content %}
           {# Page content goes here. #}
         {% endblock %}
       </main>
       {% if url !== '/' %}
-        <footer class="site-footer">
-          <div>
-            <span>
-              <a href="javascript:window.history.back()">&lt;- back</a>
-            </span>
-            <span>
-              <a href="#top">top</a>
-            </span>
-          </div>
-          <br />
-          <div>Copyright (c) 2016–{{ env.currentYear }} <a href="/contact">Nate Meyer</a></div>
-          <div>Built by a human</div>
-        </footer>
+        {% include "parts/footer.njk" %}
       {% endif %}
     </div>
   </body>

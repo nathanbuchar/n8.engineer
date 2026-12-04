@@ -2,6 +2,10 @@
 @import "./fonts.css";
 @import "./theme.css";
 
+.giscus {
+  margin-top: 10px;
+}
+
 :root,
 main,
 .gsc-main {
@@ -10,56 +14,27 @@ main,
   /* Text */
   --color-fg-default: var(--text);
   --color-fg-muted: var(--text);
-  --color-fg-subtle: var(--tertiary);
-  --color-fg-on-emphasis: var(--primary);
 
   /* Surfaces */
   --color-canvas-default: var(--primary);
-  --color-canvas-overlay: var(--primary);
   --color-canvas-inset: var(--primary);
   --color-canvas-subtle: var(--primary);
   --color-neutral-muted: transparent;
-  --color-primer-shadow-inset: none;
 
   /* Borders */
   --color-border-default: var(--tertiary);
   --color-border-muted: var(--tertiary);
-  --color-border-primary: var(--tertiary);
 
-  /* Links and accents */
-  --color-text-link: var(--emphasis);
+  /* Links */
   --color-accent-fg: var(--emphasis);
-  --color-accent-emphasis: var(--emphasis);
-  --color-accent-muted: var(--tertiary);
-  --color-accent-subtle: transparent;
-
-  /* Status */
-  --color-success-fg: var(--secondary);
-  --color-attention-fg: var(--tertiary);
-  --color-danger-fg: var(--tertiary);
 
   /* Buttons */
-  --color-btn-text: var(--emphasis);
-  --color-btn-bg: transparent;
-  --color-btn-border: transparent;
-  --color-btn-hover-bg: var(--emphasis);
-  --color-btn-hover-border: var(--emphasis);
-  --color-btn-active-bg: var(--emphasis);
-  --color-btn-primary-text: var(--emphasis);
+  --color-btn-primary-text: var(--secondary);
   --color-btn-primary-bg: transparent;
-  --color-btn-primary-border: transparent;
   --color-btn-primary-hover-bg: var(--emphasis);
-  --color-btn-primary-hover-border: var(--emphasis);
   --color-btn-primary-selected-bg: var(--emphasis);
   --color-btn-primary-disabled-text: var(--tertiary);
   --color-btn-primary-disabled-bg: transparent;
-  --color-btn-primary-disabled-border: transparent;
-
-  /* Menus and tabs */
-  --color-action-list-item-default-hover-bg: var(--tertiary);
-  --color-segmented-control-bg: var(--primary);
-  --color-segmented-control-button-bg: var(--primary);
-  --color-segmented-control-button-selected-border: var(--tertiary);
 }
 
 .gsc-main {
@@ -73,8 +48,7 @@ main,
   width: calc(100% - 1px);
 }
 
-.gsc-main .text-sm,
-.gsc-comment-edited {
+.gsc-main .text-sm {
   font-size: 0.857rem !important;
 }
 
@@ -84,7 +58,7 @@ main,
 
 .gsc-main a,
 .gsc-main button.link-secondary {
-  color: var(--emphasis);
+  color: var(--secondary);
   text-decoration: none;
 }
 
@@ -98,8 +72,7 @@ main,
   display: none;
 }
 
-.gsc-comments-count,
-.gsc-reactions-count {
+.gsc-comments-count {
   color: var(--emphasis);
   text-align: left;
   margin-top: 32px;
@@ -117,8 +90,7 @@ main,
 }
 
 .gsc-comment {
-  font-size: inherit;
-  line-height: inherit;
+  margin: 0;
   letter-spacing: inherit;
 }
 
@@ -140,7 +112,6 @@ main,
 
 .gsc-comment-box-textarea {
   border: 1px solid var(--tertiary);
-  background: var(--primary);
   color: var(--emphasis);
 }
 
@@ -162,69 +133,72 @@ main,
 }
 
 .gsc-comment-box-bottom {
-  margin-left: 0;
-  margin-right: 0;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: 1ch;
+  margin-inline: 0;
 }
 
 .gsc-comment-edited {
-  color: var(--text);
+  display: none;
 }
 
-.gsc-comment-box-bottom .link-secondary svg {
+.gsc-comment-box-bottom .link-secondary svg,
+.gsc-comment-box-buttons .btn svg {
   display: none !important;
 }
 
-.gsc-comment-box-bottom button.link-secondary,
-.gsc-comment-box-buttons .btn {
-  border-radius: 0 !important;
-  border: 1px solid var(--tertiary) !important;
+.gsc-comment-box-bottom button.link-secondary {
   font-size: 1rem !important;
   line-height: 1.75 !important;
-  padding: 4px 10px;
-  color: var(--emphasis);
+  padding: 0 4px;
+  border: none;
   background: transparent;
+  transition: none !important;
+}
+
+.gsc-comment-box-bottom button.link-secondary::before {
+  content: "[";
+  opacity: 0.4;
+}
+
+.gsc-comment-box-bottom button.link-secondary::after {
+  content: "]";
+  opacity: 0.4;
+}
+
+.gsc-comment-box-buttons {
+  margin-inline-start: unset;
+}
+
+.gsc-comment-box-buttons .btn {
+  border-radius: 0 !important;
+  border: none !important;
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+  padding: 0 4px;
   text-decoration: none;
   transition: none !important;
 }
 
-.gsc-comment-box-bottom button.link-secondary *,
-.gsc-comment-box-buttons .btn * {
-  transition: none !important;
+.gsc-comment-box-buttons .btn::before {
+  content: "[";
+  opacity: 0.4;
 }
 
-.gsc-comment-box-bottom button.link-secondary::before,
-.gsc-comment-box-bottom button.link-secondary::after,
-.gsc-comment-box-buttons .btn::before,
 .gsc-comment-box-buttons .btn::after {
-  content: none;
+  content: "]";
+  opacity: 0.4;
 }
 
-.gsc-comment-box-buttons button[type="submit"]::after {
-  padding-left: 1ch;
-  content: "\21B5"; /* ↵ */
-  white-space: pre; /* keep the leading space */
-}
-
-.gsc-comment-box-buttons .btn:disabled {
-  color: var(--tertiary);
-}
-
-.gsc-comment-box-bottom button.link-secondary:hover,
-.gsc-comment-box-bottom button.link-secondary:active,
 .gsc-comment-box-buttons .btn:hover:not(:disabled),
 .gsc-comment-box-buttons .btn:active:not(:disabled) {
   color: var(--primary);
-  background: var(--emphasis);
-  border-color: var(--emphasis) !important;
-}
-
-.gsc-comment {
-  margin: 0;
 }
 
 .gsc-comment p {
-  margin-block-start: 1em;
-  margin-block-end: 1em;
+  margin-top: 1em;
+  margin-bottom: 1em;
 }
 
 .gsc-comment,
@@ -232,10 +206,6 @@ main,
   border: none;
   font-size: 1rem;
   line-height: 1.75;
-}
-
-.gsc-comment pre {
-  margin: 24px 0;
 }
 
 .gsc-comment pre,
@@ -251,23 +221,17 @@ main,
   margin: 0;
   padding: 12px 16px;
   overflow-x: auto;
-  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .gsc-comment pre code {
-  background-color: transparent;
   padding: 0;
   border: none;
-  line-height: 1.75;
 }
 
 .gsc-comment code {
   padding: 2px 4px;
-  background-color: rgba(0, 0, 0, 0.1);
-  font-size: 1rem;
   font-family: "Fira Mono", monospace;
 }
-
 
 .gsc-comment-header {
   padding-top: 0;
@@ -299,6 +263,7 @@ main,
   color: var(--secondary) !important;
   text-decoration: none !important;
   transition: none !important;
+  font-weight: normal !important;
 }
 
 .gsc-comment-author-avatar:hover .link-primary {
@@ -307,10 +272,12 @@ main,
 
 .gsc-comment-author-avatar .link-primary::before {
   content: "[";
+  opacity: 0.4;
 }
 
 .gsc-comment-author-avatar .link-primary::after {
   content: "]";
+  opacity: 0.4;
 }
 
 /* Links inside comments get the same treatment: [text], inverted on hover.
@@ -324,10 +291,12 @@ main,
 
 .gsc-comment-content a:not(.anchor):not(:has(img))::before {
   content: "[";
+  opacity: 0.4;
 }
 
 .gsc-comment-content a:not(.anchor):not(:has(img))::after {
   content: "]";
+  opacity: 0.4;
 }
 
 .gsc-comment-content a:not(.anchor):not(:has(img)):hover {
@@ -353,10 +322,6 @@ main,
 
 .gsc-reply-box {
   display: none;
-}
-
-.gsc-reactions-popover {
-  background: var(--primary);
 }
 
 .gsc-comment-box-tabs {
