@@ -21,7 +21,7 @@ main {
   font-size: smaller;
 }
 
-@media screen and (max-width: 768px) {
+@media (max-width: 768px) {
   #wrapper {
     margin: 8px auto 32px;
   }

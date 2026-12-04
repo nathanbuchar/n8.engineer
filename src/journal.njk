@@ -12,14 +12,14 @@
       {% set posts = pages | selectByField("blogPost") | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") %}
       {% for post in posts %}
         <li class="post {{ "pinned" if post.fields.pinned }}">
+          <time datetime="{{ post.fields.date | dateToUTC }}">
+            {{- post.fields.date -}}
+          </time>
           <div class="post__title">{# collapse whitespace
             #}<a href="{{ post.fields.url }}">
               {{- post.fields.title -}}
             </a>
           </div>
-          <time datetime="{{ post.fields.date | dateToUTC }}">
-            {{- post.fields.date -}}
-          </time>
         </li>
       {% endfor %}
       {% if showMore %}
