@@ -1,8 +1,84 @@
+/* Firewatch */
+
+pre code[class*="language-"] {
+  color: #abb2bf;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #5c6370;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-selector-class,
+.hljs-selector-id,
+.hljs-meta,
+.hljs-doctag,
+.hljs-link {
+  color: #dd672c;
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-literal,
+.hljs-number,
+.hljs-attr {
+  color: #d19a66;
+}
+
+.hljs-type,
+.hljs-title.class_,
+.hljs-title.class_.inherited__ {
+  color: #e5c07b;
+}
+
+.hljs-string,
+.hljs-meta .hljs-string {
+  color: #c8ae9d;
+}
+
+.hljs-built_in,
+.hljs-operator,
+.hljs-regexp,
+.hljs-symbol,
+.hljs-char.escape_,
+.hljs-selector-pseudo,
+.hljs-selector-attr {
+  color: #56b6c2;
+}
+
+.hljs-name,
+.hljs-section,
+.hljs-bullet,
+.hljs-variable.language_ {
+  color: #e06c75;
+}
+
+.hljs-tag,
+.hljs-params,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-property,
+.hljs-attribute,
+.hljs-punctuation,
+.hljs-subst {
+  color: #abb2bf;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
 .hljs-addition {
-	color: #37763b;
-	background-color: rgba(65, 141, 70, 0.15);
+  color: #37763b;
+  background-color: rgba(65, 141, 70, 0.15);
 }
 
 .hljs-deletion {
-	background-color: rgba(179, 29, 40, 0.15);
+  background-color: rgba(179, 29, 40, 0.15);
 }

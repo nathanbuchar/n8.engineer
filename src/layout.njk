@@ -2,18 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    {% if title %}
-      <title>{{ title }} | Nate — Frontend engineer</title>
-    {% else %}
-      <title>Nate — Frontend engineer</title>
-    {% endif %}
-    <meta name="description" content="Nate is a frontend engineer who likes building things other people use to build things." />
+    <title>{{ title ~ ' | ' if title }}Nate — Frontend engineer</title>
+
+    <meta name="description" content="{{ description | default('Nate is a frontend engineer who loves design systems and building things other developers use to build things.', true) }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="shortcut-icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/github-dark.css" title="dark" />
     <link rel="stylesheet" href="/css/styles.css" />
     <script type="module" src="/js/main.js"></script>
 
