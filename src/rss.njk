@@ -4,7 +4,7 @@
   <description>Nate's journal.</description>
   <link>https://n8.engineer/rss.xml</link>
   <atom:link href="https://n8.engineer/rss.xml" rel="self" type="application/rss+xml" />
-  {% for page in pages | selectByField('blogPost') | sort(true, false, 'fields.date') %}
+  {% for page in pages | selectByField("blogPost") | sort(true, false, "fields.date") %}
     <item>
       <guid isPermaLink="false">{{ page.sys.id }}</guid>
       <title>{{ page.fields.title }}</title>
@@ -14,9 +14,12 @@
         {%- if page.fields.hero %}
           <img align="left" hspace="5" src="{{ page.fields.hero.fields.file.url }}"/>
         {%- endif %}
-        {{ page.fields.content | markdown | striptags | truncate(250, false, '…') }}]]>
+        {{ page.fields.summary | default(page.fields.content, true) | markdown | striptags | truncate(250, false) | unescape }}]]>
       </description>
-      <pubDate>{{ page.fields.date | dateToUTC }}</pubDate>
+      <pubDate>{{ (page.fields.date | toDateObject).toUTCString() }}</pubDate>
+      {% for tag in page.fields.tags %}
+        <category domain="https://n8.engineer/tags/{{ tag.fields.slug }}">{{ tag.fields.name }}</category>
+      {% endfor %}
     </item>
   {% endfor %}
 </channel>

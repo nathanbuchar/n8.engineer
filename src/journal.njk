@@ -8,28 +8,7 @@
     <header class="page-header">
       <h1>Journal<sup><a title="RSS feed" href="/rss.xml">rss</a></sup></h1>
     </header>
-    <ol class="posts">
-      {% set posts = pages | selectByField("blogPost") | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") %}
-      {% for post in posts %}
-        <li class="post {{ "pinned" if post.fields.pinned }}">
-          <time datetime="{{ post.fields.date | dateToUTC }}">
-            {{- post.fields.date -}}
-          </time>
-          <div class="post__title">{# collapse whitespace
-            #}<a href="{{ post.fields.url }}">
-              {{- post.fields.title -}}
-            </a>
-          </div>
-        </li>
-      {% endfor %}
-      {% if showMore %}
-        <li>
-          <div></div>
-          <div>
-            <a href="/posts">[more…]</a>
-          </div>
-        </li>
-      {% endif %}
-    </ol>
+    {% set posts = pages | selectByField("blogPost") | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") %}
+    {% include "parts/posts.njk" %}
   </div>
 {% endblock %}

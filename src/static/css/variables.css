@@ -3,6 +3,7 @@
   --dark-secondary: #c8c8c8;
   --dark-tertiary: #333;
   --dark-text: #888;
+  --dark-text-subtle: #555;
   --dark-emphasis: #fff;
 }
 
@@ -11,6 +12,7 @@
   --secondary: var(--dark-secondary);
   --tertiary: var(--dark-tertiary);
   --text: var(--dark-text);
+  --text-subtle: var(--dark-text-subtle);
   --emphasis: var(--dark-emphasis);
 }
 

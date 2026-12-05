@@ -11,6 +11,7 @@ import watch from '#lib/plugins/watch.js';
 
 import { hasFlag } from '#lib/utils/args.js';
 import { src, dist } from '#lib/utils/paths.js';
+import { log } from 'console';
 
 const watchEnabled = hasFlag('--watch');
 const cacheDisabled = hasFlag('--no-cache');
@@ -23,6 +24,10 @@ const config = {
       client,
       enableCache: runtime.isDevelopment && !cacheDisabled,
       sources: [
+        {
+          key: 'tags',
+          contentType: 'tag',
+        },
         {
           key: 'pages',
           contentType: 'page',
@@ -80,9 +85,7 @@ const config = {
             include: '*',
             extraContext: {
               ...page.fields,
-              ...page.fields.blogPost && {
-                markdownUrl: path.resolve(`/${page.fields.url}.md`),
-              },
+              pageTags: page.fields.tags,
             },
           },
 
@@ -99,6 +102,20 @@ const config = {
           ] : []),
         ];
       });
+    },
+    (data) => {
+      return data.tags.map((tag) => ({
+        template: 'tag.njk',
+        dest: dist(`tags/${tag.fields.slug}/index.html`),
+        extraContext: {
+          ...tag.fields,
+          posts: data.pages.filter((page) => {
+            if (!page.fields.blogPost || !page.fields.tags) return false;
+
+            return page.fields.tags.map((t) => t.sys.id).includes(tag.sys.id);
+          }),
+        },
+      }));
     },
   ],
 };

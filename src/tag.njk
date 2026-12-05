@@ -1,0 +1,12 @@
+{% extends "layout.njk" %}
+
+{% set title = name ~ ' posts' %}
+
+{% block content %}
+  <div class="page">
+    <header class="page-header">
+      <h1>Tagged: {{ name }} ({{ posts | length }})</h1>
+    </header>
+    {% include "parts/posts.njk" %}
+  </div>
+{% endblock %}

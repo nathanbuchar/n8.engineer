@@ -1,3 +1,7 @@
+.page .page-header h1 {
+  max-width: 32rem;
+}
+
 .page .page-header h1 sup {
   font-weight: normal;
 }
@@ -11,10 +15,22 @@
   flex-direction: row;
 }
 
-.page .page-header .meta *:not(:last-child)::after {
+.page .page-header .tags {
+  display: inline-flex;
+  flex-direction: row;
+  list-style-type: none;
+  column-gap: 4px;
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.page .page-header .meta > *:not(:last-child)::after {
   content: "/";
   padding-left: 1ch;
   padding-right: 1ch;
+  color: var(--text-subtle);
 }
 
 .page .hero {
@@ -29,24 +45,22 @@
 .page .posts {
   list-style-type: none;
   padding: 0;
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
   row-gap: 20px;
-  margin-top: 24px;
 }
 
 .page .post {
   text-align: left;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: start;
   column-gap: 24px;
 }
 
-@media (max-width: 480px) {
-  .page .post {
-    flex-direction: column
-  };
+.page .post .post__title {
+  max-width: 32rem;
 }
 
 .page .post.pinned .post__title:before {
@@ -55,6 +69,15 @@
   padding-right: 0.5ch;
   color: var(--secondary);
   line-height: 0;
+}
+
+.page .post .post__summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-style: italic;
+  color: var(--text-subtle);
 }
 
 .page .rss,

@@ -1,0 +1,18 @@
+<header class="site-header">
+  <nav class="site-nav" aria-label="Site">
+    <ul class="site-nav__left">
+      <li><a class="naked" href="/" {% if url == "/" %}aria-current="page"{% endif %}>/</a></li>
+      <li><a class="naked" href="/journal" {% if url == "/journal" or blogPost %}aria-current="page"{% endif %}>/journal</a></li>
+      <li><a class="naked" href="/guestbook" {% if url == "/guestbook" %}aria-current="page"{% endif %}>/guestbook</a></li>
+      <li><a class="naked" href="/contact" {% if url == "/contact" %}aria-current="page"{% endif %}>/contact</a></li>
+    </ul>
+    <ul class="site-nav__right">
+      <li>
+        <button type="button" class="site-nav__button" commandfor="about" command="show-modal" aria-label="About">?</button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+{# About dialog #}
+{% include "parts/about.njk" %}

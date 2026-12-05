@@ -32,6 +32,7 @@
   font-size: smaller;
   line-height: 1.35rem;
   margin: 12px 0;
+  text-indent: 8px hanging;
 }
 
 .markdown .footnote-ref {
@@ -54,8 +55,4 @@
 
 .markdown .footnote-item a {
   word-break: break-all;
-}
-
-.markdown .footnote-backref {
-  text-decoration: none !important;
 }

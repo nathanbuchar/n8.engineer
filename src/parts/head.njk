@@ -1,0 +1,45 @@
+<head>
+  {% set defaultDescription = "Nate is a frontend engineer who loves design systems and building things other developers use to build things." %}
+
+  {% set pageSiteName = "Nate — Frontend engineer" %}
+  {% set pageTitle = (title ~ " | " if title) ~ pageSiteName %}
+  {% set pageDescription = summary | default(content, true) | default(defaultDescription, true) | markdown | striptags | truncate(250, false) %}
+  {% set pageUrl = env.origin ~ url %}
+
+  <meta charset="utf-8">
+  <title>{{ pageTitle }}</title>
+
+  <meta name="description" content="{{ pageDescription }}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000" />
+
+  {# OpenGraph #}
+  <meta property="og:site_name" content="{{ pageSiteName }}" />
+  <meta property="og:title" content="{{ pageTitle }}" />
+  <meta property="og:description" content="{{ pageDescription }}" />
+  <meta property="og:url" content="{{ pageUrl }}" />
+  {% if hero %}
+    <meta property="og:image" content="{{ "https:" ~ hero.fields.file.url }}" />
+  {% endif %}
+
+  <link rel="canonical" href="{{ "https://n8.engineer" ~ url }}" />
+  <link rel="alternate" type="application/rss+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="module" src="/js/main.js"></script>
+
+  {# Google tag (gtag.js) #}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1M6SX9D06"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y1M6SX9D06');
+  </script>
+
+  {% block extraHead %}
+    {# Extra head content goes here. #}
+  {% endblock %}
+</head>

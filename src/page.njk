@@ -3,8 +3,8 @@
 {% from "macros/markdown.njk" import markdown %}
 
 {% block extraHead %}
-  {% if markdownUrl %}
-    <link rel="alternate" type="text/markdown" href="{{markdownUrl}}" title="{{title}}" />
+  {% if blogPost %}
+    <link rel="alternate" type="text/markdown" href="{{ "/" ~ url ~ ".md" }}" title="{{ title }}" />
   {% endif %}
 {% endblock %}
 
@@ -18,9 +18,19 @@
             <sup><a title="Markdown version" href="{{ url }}.md">.md</a></sup>
           {% endif %}
         </h1>
+        {%- if pageTags.length > 0 -%}
+          <span>
+            Tags:
+            <ul class="tags">
+              {% for tag in pageTags %}
+                <li><a href="/tags/{{ tag.fields.slug }}">{{ tag.fields.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </span>
+        {%- endif -%}
         <div class="meta">
           {%- if date -%}
-            <time datetime="{{ date }}">
+            <time datetime="{{ (date | toDateObject).toUTCString() }}">
               {{- date -}}
             </time>
           {%- endif -%}
@@ -29,7 +39,7 @@
     {% endif %}
     {% if hero %}
       <section>
-        <img class="hero" src="{{hero.fields.file.url}}" />
+        <img class="hero" src="{{ hero.fields.file.url }}" />
       </section>
     {% endif %}
     <article>

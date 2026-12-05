@@ -1,41 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>{{ title ~ ' | ' if title }}Nate — Frontend engineer</title>
-
-    <meta name="description" content="{{ description | default('Nate is a frontend engineer who loves design systems and building things other developers use to build things.', true) }}" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut-icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script type="module" src="/js/main.js"></script>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1M6SX9D06"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-Y1M6SX9D06');
-    </script>
-
-    {% block extraHead %}
-      {# Extra head content goes here. #}
-    {% endblock %}
-  </head>
+  {% include "parts/head.njk" %}
   <body id="top">
     <div id="wrapper">
       <main>
-        {% include "parts/header.njk" %}
-        {% include "parts/about.njk" %}
+        {% include "parts/nav.njk" %}
         {% block content %}
           {# Page content goes here. #}
         {% endblock %}
       </main>
-      {% if url !== '/' %}
+      {% if url !== "/" %}
         {% include "parts/footer.njk" %}
       {% endif %}
     </div>
