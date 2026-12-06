@@ -22,8 +22,6 @@
   column-gap: 4px;
   margin: 0;
   padding: 0;
-  text-transform: uppercase;
-  font-size: 0.9rem;
 }
 
 .post .post__meta > *:not(:last-child)::after {
