@@ -1,6 +1,6 @@
 {% extends "layout.njk" %}
 
-{% from "macros/markdown.njk" import markdown %}
+{% from "macros/post.njk" import post %}
 
 {% block extraHead %}
   {% if blogPost %}
@@ -10,49 +10,13 @@
 
 {% block content %}
   <div class="page">
-    <header class="page-header">
-      {% if title %}
-        <h1>
-          {{- title -}}
-          {%- if blogPost -%}
-            <sup><a title="Markdown version" href="{{ url }}.md">.md</a></sup>
-          {% endif %}
-        </h1>
-        {%- if pageTags.length > 0 -%}
-          <span>
-            Tags:
-            <ul class="tags">
-              {% for tag in pageTags %}
-                <li><a href="/tags/{{ tag.fields.slug }}">{{ tag.fields.name }}</a></li>
-              {% endfor %}
-            </ul>
-          </span>
-        {%- endif -%}
-        <div class="meta">
-          {%- if date -%}
-            <time datetime="{{ (date | toDateObject).toUTCString() }}">
-              {{- date -}}
-            </time>
-          {%- endif -%}
-        </div>
-      </header>
+    {{ post(page.fields) }}
+    {% if allowComments %}
+      <hr>
+      <div class="comments">
+        <h2>Comments</h2>
+        {% include "parts/comments.njk" %}
+      </div>
     {% endif %}
-    {% if hero %}
-      <section>
-        <img class="hero" src="{{ hero.fields.file.url }}" />
-      </section>
-    {% endif %}
-    <article>
-      {% call markdown(content) %}
-        {{ content | markdown | safe }}
-      {% endcall %}
-      {% if allowComments %}
-        <hr>
-        <div class="comments">
-          <h2>Comments</h2>
-          {% include "parts/comments.njk" %}
-        </div>
-      {% endif %}
-    </div>
   </div>
 {% endblock %}

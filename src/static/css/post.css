@@ -1,0 +1,39 @@
+.post .post__header {
+  margin-bottom: 12px;
+}
+
+.post:has(.post__hero) .post__header {
+  margin-bottom: 20px;
+}
+
+.post .post__header:has(.post__meta) .post__title {
+  margin-bottom: 0;
+}
+
+.post .post__meta {
+  display: flex;
+  flex-direction: row;
+}
+
+.post .post__tags {
+  display: inline-flex;
+  flex-direction: row;
+  list-style-type: none;
+  column-gap: 4px;
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.post .post__meta > *:not(:last-child)::after {
+  content: "/";
+  padding-left: 1ch;
+  padding-right: 1ch;
+  color: var(--text-subtle);
+}
+
+.post .post__hero {
+  display: block;
+  width: 100%;
+}

@@ -1,25 +1,9 @@
-{% from "macros/markdown.njk" import markdown %}
+{% from "macros/post.njk" import post %}
 
 <ol class="posts">
-  {% if posts.length > 0 %}
-    {% for post in posts %}
-      <li class="post {{ "pinned" if post.fields.pinned }}">
-        <time datetime="{{ (post.fields.date | toDateObject).toUTCString() }}">
-          {{- post.fields.date -}}
-        </time>
-        <div class="post__title">{# collapse whitespace
-          #}<a href="{{ post.fields.url }}">
-            {{- post.fields.title -}}
-          </a>
-        </div>
-        <div class="post__summary">
-          {% call markdown() %}
-            {{- post.fields.summary | default(post.fields.content, true) | markdown | striptags | truncate(250, false) | unescape -}}
-          {% endcall %}
-        </div>
-      </li>
-    {% endfor %}
+  {% for item in posts %}
+    <li>{{ post(item.fields, true) }}</li>
   {% else %}
     <li>No posts yet.</li>
-  {% endif %}
+  {% endfor %}
 </ol>

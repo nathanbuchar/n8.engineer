@@ -85,7 +85,7 @@ const config = {
             include: '*',
             extraContext: {
               ...page.fields,
-              pageTags: page.fields.tags,
+              page,
             },
           },
 

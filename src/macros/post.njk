@@ -1,0 +1,57 @@
+ {% from 'macros/markdown.njk' import markdown %}
+
+{% macro post(fields, preview = false) %}
+  <article class="post {{ "pinned" if preview and fields.pinned }}">
+    {% if fields.title %}
+      <header class="post__header">
+        {% if preview %}
+          <div class="post__title">{# collapse whitespace
+            #}<a href="{{ fields.url }}">
+              {{- fields.title -}}
+            </a>
+          </div>
+        {% else %}
+          <h1 class="post__title">
+            {{- fields.title -}}
+            {%- if fields.blogPost -%}
+              <sup><a title="Markdown version" href="{{ fields.url }}.md">.md</a></sup>
+            {% endif %}
+          </h1>
+        {% endif %}
+        {% if fields.date or fields.tags.length > 0 %}
+          <div class="post__meta">
+            {%- if fields.date -%}
+              <time datetime="{{ (fields.date | toDateObject).toUTCString() }}">
+                {{- fields.date -}}
+              </time>
+            {%- endif -%}
+            {%- if fields.tags.length > 0 -%}
+              <span>
+                Tags:
+                <ul class="post__tags">
+                  {% for tag in fields.tags | sortByField('name') %}
+                    <li><a href="/tags/{{ tag.fields.slug }}">{{ tag.fields.name }}</a></li>
+                  {% endfor %}
+                </ul>
+              </span>
+            {%- endif -%}
+          </div>
+        {% endif %}
+      </header>
+    {% endif %}
+    {% if preview %}
+      <p class="post__summary">
+        {{- fields.summary | default(fields.content, true) | markdown | striptags | truncate(250, false) | unescape -}}
+      </p>
+    {% else %}
+      {% if fields.hero %}
+        <section>
+          <img class="post__hero" src="{{ fields.hero.fields.file.url }}" />
+        </section>
+      {% endif %}
+      {% call markdown() %}
+        {{ fields.content | markdown | safe }}
+      {% endcall %}
+    {% endif %}
+  </article>
+{% endmacro %}
