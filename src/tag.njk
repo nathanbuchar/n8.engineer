@@ -5,7 +5,7 @@
 {% block content %}
   <div class="page">
     <header class="page-header">
-      <h1>Tagged: {{ name }} ({{ posts | length }})</h1>
+      <h1>Tagged: {{ name }} [{{ posts | length }}]</h1>
     </header>
     {% set posts = posts | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") %}
     {% include "parts/posts.njk" %}

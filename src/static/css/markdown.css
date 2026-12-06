@@ -8,6 +8,13 @@
   text-transform: uppercase;
 }
 
+.markdown ul,
+.markdown ol {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.35rem;
+}
+
 .markdown p {
   margin: 12px 0;
 }
