@@ -19,6 +19,7 @@ main {
   margin: 48px 0;
   text-align: center;
   font-size: smaller;
+  color: var(--text-subtle);
 }
 
 @media (max-width: 768px) {
