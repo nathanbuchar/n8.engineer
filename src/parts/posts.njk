@@ -1,9 +1,0 @@
-{% from "macros/post.njk" import post %}
-
-<ol class="posts">
-  {% for item in posts %}
-    <li>{{ post(item.fields, true) }}</li>
-  {% else %}
-    <li>No posts yet.</li>
-  {% endfor %}
-</ol>

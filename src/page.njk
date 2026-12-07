@@ -1,6 +1,6 @@
 {% extends "layout.njk" %}
 
-{% from "macros/post.njk" import post %}
+{% from "macros/posts.njk" import post, postList %}
 
 {% block extraHead %}
   {% if blogPost %}
@@ -11,6 +11,13 @@
 {% block content %}
   <div class="page">
     {{ post(page.fields) }}
+    {% if url == "/" %}
+      <hr>
+      <h2>Recent posts</h2>
+      {{ postList(pages | selectByField("blogPost") | sort(true, false, "fields.date"), 3) }}
+      <br/>
+      <p><center><a href="/journal">More</a></center></p>
+    {% endif %}
     {% if allowComments %}
       <hr>
       <div class="comments">

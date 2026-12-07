@@ -11,7 +11,6 @@ import watch from '#lib/plugins/watch.js';
 
 import { hasFlag } from '#lib/utils/args.js';
 import { src, dist } from '#lib/utils/paths.js';
-import { log } from 'console';
 
 const watchEnabled = hasFlag('--watch');
 const cacheDisabled = hasFlag('--no-cache');

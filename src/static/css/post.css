@@ -10,18 +10,16 @@
   margin-bottom: 0;
 }
 
-.post .post__meta {
-  display: flex;
-  flex-direction: row;
-}
-
 .post .post__tags {
-  display: inline-flex;
-  flex-direction: row;
+  display: inline;
   list-style-type: none;
-  column-gap: 4px;
   margin: 0;
   padding: 0;
+}
+
+.post .post__tags li {
+  display: inline;
+  white-space: nowrap;
 }
 
 .post .post__meta > *:not(:last-child)::after {

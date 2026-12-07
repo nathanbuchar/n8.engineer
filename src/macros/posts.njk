@@ -1,4 +1,15 @@
- {% from 'macros/markdown.njk' import markdown %}
+ {% from "macros/markdown.njk" import markdown %}
+
+{% macro postList(items, count = null) %}
+  {% set items = items.slice(0, count) if count else items %}
+  <ol class="posts">
+    {% for item in items %}
+      <li>{{ post(item.fields, true) }}</li>
+    {% else %}
+      <li>No posts yet.</li>
+    {% endfor %}
+  </ol>
+{% endmacro %}
 
 {% macro post(fields, preview = false) %}
   <article class="post {{ "pinned" if preview and fields.pinned }}">
@@ -26,8 +37,7 @@
               </time>
             {%- endif -%}
             {%- if fields.tags.length > 0 -%}
-              <span>
-                Tags:
+              <span>Tags:
                 <ul class="post__tags">
                   {% for tag in fields.tags | sortByField('name') %}
                     <li><a href="/tags/{{ tag.fields.slug }}">{{ tag.fields.name }}</a></li>

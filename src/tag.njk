@@ -1,4 +1,5 @@
 {% extends "layout.njk" %}
+{% from "macros/posts.njk" import postList %}
 
 {% set title = name ~ ' posts' %}
 
@@ -8,6 +9,6 @@
       <h1>Tagged: {{ name }} [{{ posts | length }}]</h1>
     </header>
     {% set posts = posts | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") %}
-    {% include "parts/posts.njk" %}
+    {{ postList(posts) }}
   </div>
 {% endblock %}
