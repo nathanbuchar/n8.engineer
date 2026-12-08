@@ -267,7 +267,8 @@ main,
 }
 
 .gsc-comment-author-avatar:hover .link-primary {
-  text-decoration: underline !important;
+  color: var(--primary) !important;
+  background-color: var(--emphasis);
 }
 
 .gsc-comment-author-avatar .link-primary::before {

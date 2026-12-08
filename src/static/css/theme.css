@@ -56,9 +56,8 @@ a {
 }
 
 a:hover {
-  color: #903e36;
-  background-color: var(--emphasis);
   color: var(--primary);
+  background-color: var(--emphasis);
 }
 
 button {

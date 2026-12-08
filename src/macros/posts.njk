@@ -22,12 +22,7 @@
             </a>
           </div>
         {% else %}
-          <h1 class="post__title">
-            {{- fields.title -}}
-            {% if fields.blogPost %}
-              <a title="Markdown version" href="{{ fields.url }}.md">.md</a>
-            {% endif %}
-          </h1>
+          <h1 class="post__title">{{ fields.title }}</h1>
         {% endif %}
         {% if fields.date or fields.tags.length > 0 %}
           <div class="post__meta">
@@ -37,13 +32,15 @@
               </time>
             {%- endif -%}
             {% if fields.tags.length > 0 -%}
-              <span>Tags:
-                <ul class="post__tags">
-                  {%- for tag in fields.tags | sortByField('name') -%}
-                    <li><a href="/tags/{{ tag.fields.slug }}">{{ tag.fields.name }}</a></li>
-                  {%- endfor -%}
-                </ul></span>
+              <ul class="post__tags">
+                {% for tag in fields.tags | sortByField('name') %}
+                  <li><a class="naked" href="/tags/{{ tag.fields.slug }}">#{{ tag.fields.slug }}</a></li>
+                {%- endfor -%}
+              </ul>
             {%- endif -%}
+            {% if not preview and fields.blogPost -%}
+              <a class="naked" title="Markdown version" href="{{ fields.url }}.md">.md</a>
+            {% endif %}
           </div>
         {% endif %}
       </header>

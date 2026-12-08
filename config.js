@@ -122,7 +122,7 @@ const config = {
           posts: data.pages.filter((page) => {
             if (!page.fields.blogPost || !page.fields.tags) return false;
 
-            return page.fields.tags.some((t) => t.sys.id);
+            return page.fields.tags.some((t) => t.sys.id === tag.sys.id);
           }),
         },
       }));
