@@ -16,10 +16,6 @@
   margin-top: 24px;
 }
 
-.page .post {
-  text-align: left;
-}
-
 .page .posts > li {
   display: flex;
   flex-direction: column;
@@ -29,33 +25,4 @@
   content: '';
   border-bottom: 1px dotted var(--tertiary);
   margin: 24px 0;
-}
-
-.page .post .post__title {
-  max-width: 32rem;
-}
-
-.page .post.pinned .post__title:before {
-  content: '★';
-  font-size: large;
-  padding-right: 0.5ch;
-  color: var(--secondary);
-  line-height: 0;
-}
-
-.page .post .post__summary {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  hyphens: auto;
-  font-style: italic;
-  color: var(--text-subtle);
-  margin: 12px 0 0;
-}
-
-.page .rss,
-.page .md {
-  font-weight: normal;
 }

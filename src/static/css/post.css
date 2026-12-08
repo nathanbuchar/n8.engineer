@@ -1,9 +1,25 @@
 .post .post__header {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .post:has(.post__hero) .post__header {
   margin-bottom: 20px;
+}
+
+.post .post__title {
+  text-wrap: pretty;
+}
+
+.post h1.post__title {
+  max-width: 32rem;
+}
+
+.post.pinned .post__title:before {
+  content: '★';
+  font-size: large;
+  padding-right: 0.5ch;
+  color: var(--secondary);
+  line-height: 0;
 }
 
 .post .post__header:has(.post__meta) .post__title {
@@ -19,6 +35,14 @@
 
 .post .post__tags li {
   display: inline;
+}
+
+.post .post__tags li:not(:last-child)::after {
+  content: "";
+  margin-right: 1ch;
+}
+
+.post .post__meta a {
   white-space: nowrap;
 }
 
@@ -32,4 +56,16 @@
 .post .post__hero {
   display: block;
   width: 100%;
+}
+
+.post .post__summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  hyphens: auto;
+  font-style: italic;
+  color: var(--text-subtle);
+  margin: 8px 0 0;
 }

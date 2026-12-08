@@ -16,8 +16,8 @@
     {% if fields.title %}
       <header class="post__header">
         {% if preview %}
-          <div class="post__title">{# collapse whitespace
-            #}<a href="{{ fields.url }}">
+          <div class="post__title">
+            <a href="{{ fields.url }}">
               {{- fields.title -}}
             </a>
           </div>
@@ -31,19 +31,18 @@
         {% endif %}
         {% if fields.date or fields.tags.length > 0 %}
           <div class="post__meta">
-            {%- if fields.date -%}
+            {% if fields.date %}
               <time datetime="{{ (fields.date | toDateObject).toUTCString() }}">
-                {{- fields.date -}}
+                {{ fields.date -}}
               </time>
             {%- endif -%}
-            {%- if fields.tags.length > 0 -%}
+            {% if fields.tags.length > 0 -%}
               <span>Tags:
                 <ul class="post__tags">
-                  {% for tag in fields.tags | sortByField('name') %}
+                  {%- for tag in fields.tags | sortByField('name') -%}
                     <li><a href="/tags/{{ tag.fields.slug }}">{{ tag.fields.name }}</a></li>
-                  {% endfor %}
-                </ul>
-              </span>
+                  {%- endfor -%}
+                </ul></span>
             {%- endif -%}
           </div>
         {% endif %}
@@ -51,7 +50,7 @@
     {% endif %}
     {% if preview %}
       <p class="post__summary">
-        {{- fields.summary | default(fields.content, true) | markdown | striptags | truncate(250, false) | unescape -}}
+        {{ fields.summary | default(fields.content, true) | markdown | striptags | truncate(250, false) | unescape }}
       </p>
     {% else %}
       {% if fields.hero %}
