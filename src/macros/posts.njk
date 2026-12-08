@@ -24,8 +24,8 @@
         {% else %}
           <h1 class="post__title">
             {{- fields.title -}}
-            {%- if fields.blogPost -%}
-              <sup><a title="Markdown version" href="{{ fields.url }}.md">.md</a></sup>
+            {% if fields.blogPost %}
+              <a title="Markdown version" href="{{ fields.url }}.md">.md</a>
             {% endif %}
           </h1>
         {% endif %}

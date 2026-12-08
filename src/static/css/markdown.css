@@ -15,6 +15,10 @@
   row-gap: 0.35rem;
 }
 
+.markdown a strong {
+  font-weight: normal;
+}
+
 .markdown p {
   margin: 12px 0;
 }

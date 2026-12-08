@@ -1,0 +1,22 @@
+{% extends "layout.njk" %}
+
+{% set url = "/tags" %}
+{% set title = "Tags" %}
+
+{% block content %}
+  <div class="page">
+    <header class="page-header">
+      <h1>Tags ({{ tags | length }})</h1>
+    </header>
+    {% if tags.length > 0 %}
+      <ul>
+        {% set tags = tags | sort(false, false, 'fields.name') %}
+        {% for tag in tags %}
+          <li><a href="{{ "/tags/" ~ tag.fields.slug }}">{{ tag.fields.name }}</a> ({{ tag.fields.postCount }})</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No tags yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

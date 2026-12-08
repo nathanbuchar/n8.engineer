@@ -7,7 +7,7 @@
 {% block content %}
   <div class="page">
     <header class="page-header">
-      <h1>Journal<sup><a title="RSS feed" href="/rss.xml">rss</a></sup></h1>
+      <h1>Journal <a href="/tags">Tags</a> <a title="RSS feed" href="/rss.xml">RSS</a></h1>
     </header>
     {% set posts = pages | selectByField("blogPost") | sort(true, false, "fields.date") | sort(true, false, "fields.pinned") %}
     {{ postList(posts) }}

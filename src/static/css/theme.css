@@ -31,6 +31,12 @@ h6 {
   text-transform: uppercase;
 }
 
+h1 a,
+h2 a {
+  text-transform: none;
+  font-weight: normal;
+}
+
 h2:not(.naked)::before {
   content: "##";
   padding-right: 1ch;
@@ -94,6 +100,11 @@ ul,
 ol {
   margin: 12px 0;
   padding-left: 32px;
+}
+
+ul,
+:is(ul, ol) ul {
+  list-style-type: "- ";
 }
 
 table {

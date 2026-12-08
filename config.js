@@ -4,6 +4,7 @@ import client from '#lib/client.js';
 import render from '#lib/render.js';
 import runtime from '#lib/runtime.js';
 
+import call from '#lib/plugins/call.js';
 import clean from '#lib/plugins/clean.js';
 import contentful from '#lib/plugins/contentful.js';
 import copy from '#lib/plugins/copy.js';
@@ -11,6 +12,7 @@ import watch from '#lib/plugins/watch.js';
 
 import { hasFlag } from '#lib/utils/args.js';
 import { src, dist } from '#lib/utils/paths.js';
+import { log } from 'console';
 
 const watchEnabled = hasFlag('--watch');
 const cacheDisabled = hasFlag('--no-cache');
@@ -31,11 +33,17 @@ const config = {
           key: 'pages',
           contentType: 'page',
         },
-        {
-          key: 'blurbs',
-          contentType: 'blurb',
-        },
       ],
+    }),
+    // Denormalizes posts counts for each tag.
+    call((ctx) => {
+      ctx.tags.forEach((tag) => {
+        tag.fields.postCount = ctx.pages.filter((page) => {
+          if (!page.fields.blogPost || !page.fields.tags) return false;
+
+          return page.fields.tags.some((t) => t.sys.id === tag.sys.id);
+        }).length;
+      });
     }),
     copy({
       from: src('static'),
@@ -53,7 +61,6 @@ const config = {
     {
       template: '404.njk',
       dest: dist('404.html'),
-      include: ['blurbs'],
     },
     {
       template: 'debug.njk',
@@ -68,12 +75,16 @@ const config = {
     {
       template: 'guestbook.njk',
       dest: dist('guestbook/index.html'),
-      include: ['blurbs'],
     },
     {
       template: 'journal.njk',
       dest: dist('journal/index.html'),
-      include: ['pages', 'blurbs'],
+      include: ['pages'],
+    },
+    {
+      template: 'tags.njk',
+      dest: dist('tags/index.html'),
+      include: ['tags'],
     },
     (data) => {
       return data.pages.map((page) => {
@@ -111,7 +122,7 @@ const config = {
           posts: data.pages.filter((page) => {
             if (!page.fields.blogPost || !page.fields.tags) return false;
 
-            return page.fields.tags.map((t) => t.sys.id).includes(tag.sys.id);
+            return page.fields.tags.some((t) => t.sys.id);
           }),
         },
       }));
