@@ -63,3 +63,16 @@
 .markdown .footnote-item a {
   word-break: break-all;
 }
+
+.markdown .footnotes-list li::marker {
+  font-size: smaller;
+}
+
+.markdown details {
+  margin: 12px 0;
+}
+
+.markdown summary {
+  color: var(--secondary);
+  cursor: pointer;
+}

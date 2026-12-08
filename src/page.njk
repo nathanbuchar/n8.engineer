@@ -13,8 +13,8 @@
     {{ post(page.fields) }}
     {% if url == "/" %}
       <hr>
-      <h2>Recent</h2>
-      {{ postList(pages | selectByField("blogPost") | sort(true, false, "fields.date"), 3) }}
+      <h2>Featured</h2>
+      {{ postList(pages | selectByField("blogPost") | selectByField("pinned") | sort(true, false, "fields.date"), 3) }}
       <br/>
       <p><center><a href="/journal">More</a></center></p>
     {% endif %}

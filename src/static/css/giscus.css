@@ -159,12 +159,12 @@ main,
 
 .gsc-comment-box-bottom button.link-secondary::before {
   content: "[";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 .gsc-comment-box-bottom button.link-secondary::after {
   content: "]";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 .gsc-comment-box-buttons {
@@ -183,12 +183,12 @@ main,
 
 .gsc-comment-box-buttons .btn::before {
   content: "[";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 .gsc-comment-box-buttons .btn::after {
   content: "]";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 .gsc-comment-box-buttons .btn:hover:not(:disabled),
@@ -272,12 +272,12 @@ main,
 
 .gsc-comment-author-avatar .link-primary::before {
   content: "[";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 .gsc-comment-author-avatar .link-primary::after {
   content: "]";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 /* Links inside comments get the same treatment: [text], inverted on hover.
@@ -291,12 +291,12 @@ main,
 
 .gsc-comment-content a:not(.anchor):not(:has(img))::before {
   content: "[";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 .gsc-comment-content a:not(.anchor):not(:has(img))::after {
   content: "]";
-  opacity: 0.4;
+  color: var(--text-subtle);
 }
 
 .gsc-comment-content a:not(.anchor):not(:has(img)):hover {
