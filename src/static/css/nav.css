@@ -29,6 +29,9 @@
 
 .site-nav .site-nav__right {
   column-gap: 0.5ch;
+  position: fixed;
+  top: 16px;
+  right: 12px;
 }
 
 .site-nav a {

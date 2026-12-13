@@ -9,14 +9,8 @@
 {% endblock %}
 
 {% block content %}
-  <div class="page">
+  <div class="page" data-url="{{ url }}">
     {{ post(page.fields) }}
-    {% if url == "/" %}
-      <hr>
-      <h2>Featured</h2>
-      {{ postList(pages | selectByField("blogPost") | selectByField("pinned") | sort(true, false, "fields.date"), 3) }}
-      <p><a href="/journal">More</a></p>
-    {% endif %}
     {% if allowComments %}
       <hr>
       <div class="comments">

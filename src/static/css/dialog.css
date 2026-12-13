@@ -1,5 +1,5 @@
 .dialog {
-  width: min(480px, calc(100vw - 40px));
+  width: min(480px, calc(100vw - 24px));
   padding: 24px;
   color: var(--text);
   background: var(--primary);
