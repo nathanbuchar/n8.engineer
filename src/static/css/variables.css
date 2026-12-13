@@ -1,10 +1,10 @@
 :root {
-  --dark-primary: #000;
-  --dark-secondary: #c8c8c8;
+  --dark-primary: #aaa;
+  --dark-secondary: #222;
   --dark-tertiary: #333;
-  --dark-text: #888;
+  --dark-text: #111;
   --dark-text-subtle: #555;
-  --dark-emphasis: #fff;
+  --dark-emphasis: #000;
 }
 
 :root {

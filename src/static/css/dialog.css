@@ -3,11 +3,11 @@
   padding: 24px;
   color: var(--text);
   background: var(--primary);
-  border: 1px solid var(--tertiary);
+  border: none;
 }
 
 .dialog::backdrop {
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .dialog__header {

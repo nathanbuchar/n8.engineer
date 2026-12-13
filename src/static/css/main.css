@@ -5,31 +5,15 @@
 #wrapper {
   max-width: 540px;
   min-width: 320px;
-  margin: 96px auto 64px;
+  padding: 16px 16px 32px;
   text-wrap: pretty;
 }
 
-main {
-  margin: 32px 0;
-  border: 1px solid var(--tertiary);
-  padding: 24px;
-}
-
 .site-footer {
-  margin: 48px 0;
-  text-align: center;
+  margin-top: 64px;
+  text-align: left;
   font-size: smaller;
-  color: var(--text-subtle);
-}
-
-@media (max-width: 768px) {
-  #wrapper {
-    margin: 8px auto 32px;
-  }
-
-  main {
-    border: none;
-    margin: 24px 0;
-    padding: 0 20px;
-  }
+  color: var(--text);
+  border-top: 1px dotted var(--tertiary);
+  padding-top: 12px;
 }

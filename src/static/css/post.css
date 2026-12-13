@@ -2,10 +2,6 @@
   margin-bottom: 8px;
 }
 
-.post:has(.post__hero) .post__header {
-  margin-bottom: 20px;
-}
-
 .post .post__title {
   text-wrap: pretty;
 }
@@ -55,6 +51,7 @@
 .post .post__hero {
   display: block;
   width: 100%;
+  margin: 24px 0;
 }
 
 .post .post__summary {
