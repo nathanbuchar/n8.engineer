@@ -80,3 +80,28 @@
   color: var(--secondary);
   cursor: pointer;
 }
+
+.markdown .xlarge {
+  margin-top: 56px;
+  margin-left: -6px;
+}
+
+.markdown .xlarge,
+.markdown .xlarge > * {
+  font-size: 10em;
+  line-height: 0.85;
+}
+
+.markdown .large,
+.markdown .large > * {
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .markdown .xlarge,
+  .markdown .xlarge > * {
+    font-size: 8.1em;
+    margin-left: -4px;
+  }
+}
