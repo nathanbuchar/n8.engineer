@@ -26,19 +26,3 @@
   border-bottom: 1px dotted var(--tertiary);
   margin: 24px 0;
 }
-
-@media (max-width: 480px) {
-  .page[data-url="/"] > .post:first-child h1 {
-    font-size: 8.1em;
-  }
-
-  .page[data-url="/"] > .post:first-child p:first-of-type {
-    font-size: 1.6em;
-    margin: 24px 0;
-    line-height: 1.4;
-  }
-
-  .page[data-url="/"] > .post:first-child p {
-    font-size: 1em;
-  }
-}
