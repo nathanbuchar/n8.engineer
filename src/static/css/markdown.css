@@ -81,7 +81,7 @@
   cursor: pointer;
 }
 
-.markdowon .xlarge {
+.markdown .xlarge {
   margin-top: 56px;
   margin-bottom: 24px;
   margin-left: -6px;
@@ -98,7 +98,7 @@
 }
 
 @media (max-width: 768px) {
-  .markdowon .xlarge {
+  .markdown .xlarge {
     margin-top: 48px;
     margin-bottom: 20px;
     margin-left: -4px;
