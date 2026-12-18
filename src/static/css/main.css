@@ -7,7 +7,18 @@
   min-width: 320px;
   padding: 16px 16px 32px;
   text-wrap: pretty;
-  margin: 0 auto;
+  margin: 1em auto 0;
+  position: relative;
+}
+
+#wrapper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1em;
+  height: 2.5em;
+  background: black;
 }
 
 .site-footer {
