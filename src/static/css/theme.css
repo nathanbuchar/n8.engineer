@@ -122,17 +122,17 @@ table {
 table th,
 table td {
   padding: 4px 6px;
-  border: 1px solid var(--tertiary);
+  border: 1px solid var(--text);
   text-align: initial;
   hyphens: none;
 }
 
 table th {
-  color: var(--secondary);
+  color: var(--inverse);
 }
 
 blockquote {
-  border-left: 1em solid var(--tertiary);
+  border-left: 8px solid var(--tertiary);
   padding-left: 16px;
   margin: 24px 0;
   font-style: italic;

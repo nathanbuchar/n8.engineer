@@ -36,9 +36,9 @@
   display: block;
   width: 1em;
   height: 1em;
-  border: 1px solid var(--tertiary);
+  outline: 1px solid var(--tertiary);
   text-decoration: none;
-  transition: transform 0.35s ease;
+  transition: 0.35s ease;
 }
 
 .site-nav a[aria-current="page"],
@@ -51,11 +51,12 @@
 .site-nav .site-nav__left li:first-of-type a[aria-current="page"],
 .site-nav .site-nav__left li:first-of-type a:hover {
   background-color: var(--accent);
-  border-color: var(--accent);
+  outline-color: var(--accent);
 }
 
 .site-nav .site-nav__left li:first-of-type a:hover {
   transform: rotateZ(90deg);
+  border-radius: 1em;
 }
 
 .site-nav__toggle {
