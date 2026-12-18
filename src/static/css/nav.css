@@ -38,6 +38,7 @@
   height: 1em;
   border: 1px solid var(--tertiary);
   text-decoration: none;
+  transition: transform 0.35 ease;
 }
 
 .site-nav a[aria-current="page"],
@@ -51,6 +52,10 @@
 .site-nav .site-nav__left li:first-of-type a:hover {
   background-color: var(--accent);
   border-color: var(--accent);
+}
+
+.site-nav .site-nav__left li:first-of-type a:hover {
+  transform: rotate(90deg);
 }
 
 .site-nav__toggle {
