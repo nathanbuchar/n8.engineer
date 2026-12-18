@@ -34,6 +34,7 @@
 
 .site-nav .site-nav__left li:first-of-type {
   padding-right: 1ch;
+  margin-top: 1px;
 }
 
 .site-nav .site-nav__left li:first-of-type a {
