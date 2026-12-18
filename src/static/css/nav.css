@@ -1,7 +1,7 @@
 @import "./pigeon.css";
 
 .site-header {
-  margin-bottom: 48px;
+  margin: 12px 0;
 }
 
 .site-nav {
