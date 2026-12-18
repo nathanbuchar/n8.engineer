@@ -1,7 +1,9 @@
-import 'dotenv/config';
-
 import path from 'path';
 
+// Bootstrap
+import '#lib/env.js';
+
+// Dependencies
 import Builder from '#lib/builder.js';
 
 const build = async () => {
