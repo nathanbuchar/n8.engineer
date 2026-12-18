@@ -38,7 +38,7 @@
   height: 1em;
   border: 1px solid var(--tertiary);
   text-decoration: none;
-  transition: transform 0.35 ease;
+  transition: transform 0.35s ease;
 }
 
 .site-nav a[aria-current="page"],
