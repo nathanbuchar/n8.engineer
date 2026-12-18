@@ -14,16 +14,6 @@
   border-left: 1em solid black;
 }
 
-#wrapper::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 1em;
-  height: 3em;
-  background: black;
-}
-
 .site-footer {
   margin-top: 64px;
   text-align: left;
