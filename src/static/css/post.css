@@ -2,19 +2,12 @@
   margin-bottom: 8px;
 }
 
-.post .post__header:has(.post__meta) .post__title {
-  margin-bottom: 0;
-}
-
 .post .post__title {
   text-wrap: pretty;
 }
 
-.post.pinned .post__title:before {
-  content: '★';
-  font-size: large;
-  color: var(--accent);
-  line-height: 0;
+.post.preview .post__title {
+  margin-bottom: 0;
 }
 
 .post:not(.preview) .post__title {
@@ -22,6 +15,13 @@
   line-height: 0.9em;
   margin-bottom: 12px;
   color: var(--inverse);
+}
+
+.post.pinned .post__title:before {
+  content: '★';
+  font-size: large;
+  color: var(--accent);
+  line-height: 0;
 }
 
 .post .post__tags {
