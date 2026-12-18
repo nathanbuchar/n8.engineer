@@ -57,7 +57,7 @@ a {
 
 a:hover {
   color: var(--primary);
-  background-color: var(--emphasis);
+  background-color: var(--inverse);
 }
 
 button {
@@ -71,20 +71,20 @@ button {
 
 button:hover {
   color: var(--primary);
-  background-color: var(--emphasis);
+  background-color: var(--inverse);
 }
 
 a:not(.naked):not(:has(img))::before,
 button:not(.naked):not(:has(img))::before {
   content: "[";
-  color: var(--text-subtle);
+  color: var(--tertiary);
   display: inline-block;
 }
 
 a:not(.naked):not(:has(img))::after,
 button:not(.naked):not(:has(img))::after {
   content: "]";
-  color: var(--text-subtle);
+  color: var(--tertiary);
   display: inline-block;
 }
 
@@ -98,7 +98,7 @@ button:not(.naked):not(:has(img)):hover::after {
 hr {
   border: none;
   height: 0;
-  border-top: 1.5px dotted var(--tertiary);
+  border-top: 1.5px solid var(--tertiary);
   margin: 48px 0;
 }
 
@@ -132,7 +132,7 @@ table th {
 }
 
 blockquote {
-  border-left: 4px solid var(--tertiary);
+  border-left: 1em solid var(--tertiary);
   padding-left: 16px;
   margin: 24px 0;
   font-style: italic;
@@ -164,7 +164,7 @@ pre {
   margin: 24px 0;
   padding: 12px 16px;
   overflow-x: auto;
-  background-color: color-mix(in srgb, #000, var(--primary) 10%);
+  background-color: color-mix(in srgb, #fff, var(--primary) 90%);
 }
 
 pre code {
@@ -172,12 +172,12 @@ pre code {
   padding: 0;
   border: none;
   line-height: 20px;
-  color: var(--primary);
+  color: var(--text);
 }
 
 code {
   padding: 2px 4px;
-  background-color: color-mix(in srgb, #000, var(--primary) 85%);
+  background-color: color-mix(in srgb, #fff, var(--primary) 85%);
   font-family: "Fira Mono", monospace;
 }
 
