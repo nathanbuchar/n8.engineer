@@ -26,13 +26,13 @@ main,
   --color-border-muted: var(--tertiary);
 
   /* Links */
-  --color-accent-fg: var(--emphasis);
+  --color-accent-fg: var(--inverse);
 
   /* Buttons */
   --color-btn-primary-text: var(--secondary);
   --color-btn-primary-bg: transparent;
-  --color-btn-primary-hover-bg: var(--emphasis);
-  --color-btn-primary-selected-bg: var(--emphasis);
+  --color-btn-primary-hover-bg: var(--inverse);
+  --color-btn-primary-selected-bg: var(--inverse);
   --color-btn-primary-disabled-text: var(--tertiary);
   --color-btn-primary-disabled-bg: transparent;
 }
@@ -65,7 +65,7 @@ main,
 .gsc-main a:hover,
 .gsc-main button.link-secondary:hover {
   color: var(--primary);
-  background-color: var(--emphasis);
+  background-color: var(--inverse);
 }
 
 .gsc-header {
@@ -112,7 +112,7 @@ main,
 
 .gsc-comment-box-textarea {
   border: 1px solid var(--tertiary);
-  color: var(--emphasis);
+  color: var(--inverse);
 }
 
 .gsc-comment-box-textarea:focus {
@@ -159,12 +159,12 @@ main,
 
 .gsc-comment-box-bottom button.link-secondary::before {
   content: "[";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 .gsc-comment-box-bottom button.link-secondary::after {
   content: "]";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 .gsc-comment-box-buttons {
@@ -183,12 +183,12 @@ main,
 
 .gsc-comment-box-buttons .btn::before {
   content: "[";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 .gsc-comment-box-buttons .btn::after {
   content: "]";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 .gsc-comment-box-buttons .btn:hover:not(:disabled),
@@ -268,17 +268,17 @@ main,
 
 .gsc-comment-author-avatar:hover .link-primary {
   color: var(--primary) !important;
-  background-color: var(--emphasis);
+  background-color: var(--inverse);
 }
 
 .gsc-comment-author-avatar .link-primary::before {
   content: "[";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 .gsc-comment-author-avatar .link-primary::after {
   content: "]";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 /* Links inside comments get the same treatment: [text], inverted on hover.
@@ -292,17 +292,17 @@ main,
 
 .gsc-comment-content a:not(.anchor):not(:has(img))::before {
   content: "[";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 .gsc-comment-content a:not(.anchor):not(:has(img))::after {
   content: "]";
-  color: var(--text-subtle);
+  color: var(--tertiary);
 }
 
 .gsc-comment-content a:not(.anchor):not(:has(img)):hover {
   color: var(--primary) !important;
-  background: var(--emphasis);
+  background: var(--inverse);
 }
 
 .gsc-comment-content {
