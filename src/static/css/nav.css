@@ -36,7 +36,7 @@
 .site-nav a[aria-current="page"],
 .site-nav a:hover {
   color: var(--primary);
-  background-color: var(--emphasis);
+  background-color: var(--inverse);
   text-decoration: none;
 }
 
@@ -50,7 +50,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--emphasis);
+  color: var(--inverse);
   cursor: pointer;
 }
 
