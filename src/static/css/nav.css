@@ -46,22 +46,18 @@
   transition: 0.35s ease;
 }
 
+.site-nav .site-nav__left li:first-of-type a:hover {
+  background-color: var(--accent);
+  outline-color: var(--accent);
+  transform: rotateZ(90deg);
+  border-radius: 1em;
+}
+
 .site-nav a[aria-current="page"],
 .site-nav a:hover {
   color: var(--primary);
   background-color: var(--inverse);
   text-decoration: none;
-}
-
-.site-nav .site-nav__left li:first-of-type a[aria-current="page"],
-.site-nav .site-nav__left li:first-of-type a:hover {
-  background-color: var(--accent);
-  outline-color: var(--accent);
-}
-
-.site-nav .site-nav__left li:first-of-type a:hover {
-  transform: rotateZ(90deg);
-  border-radius: 1em;
 }
 
 .site-nav__toggle {
