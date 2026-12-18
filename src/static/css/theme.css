@@ -62,7 +62,7 @@ a:hover {
 
 button {
   font: inherit;
-  color: var(--secondary);
+  color: var(--text);
   background: none;
   border: none;
   padding: 0 4px;
