@@ -10,7 +10,7 @@ html {
 
 body {
   font-family: "Fira Mono", monospace;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--text);
   background: var(--primary);
   margin: 0;
