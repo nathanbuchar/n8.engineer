@@ -1,3 +1,8 @@
+.page {
+  border-top: 1px solid var(--tertiary);
+  margin-top: 32px;
+}
+
 .page .page-header h1 {
   max-width: 32rem;
 }
