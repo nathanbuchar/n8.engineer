@@ -27,13 +27,6 @@
   column-gap: 1.5ch;
 }
 
-.site-nav .site-nav__right {
-  column-gap: 0.5ch;
-  position: fixed;
-  top: 16px;
-  right: 12px;
-}
-
 .site-nav a {
   padding-left: 4px;
   padding-right: 4px;
