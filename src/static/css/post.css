@@ -13,8 +13,7 @@
 .post.pinned .post__title:before {
   content: '★';
   font-size: large;
-  padding-right: 0.5ch;
-  color: var(--secondary);
+  color: var(--text);
   line-height: 0;
 }
 
