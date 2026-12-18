@@ -107,4 +107,9 @@
   .markdown .xlarge > * {
     font-size: 8.1em;
   }
+
+  .markdown .large > * {
+    font-size: 1.2em;
+    line-height: 1.4;
+  }
 }
