@@ -11,6 +11,7 @@
   line-height: normal;
   justify-content: space-between;
   align-items: center;
+  position: relative;
 }
 
 .site-nav .site-nav__left,
@@ -33,6 +34,13 @@
   color: var(--text);
 }
 
+.site-nav .site-nav__left a:first-of-type {
+  display: block;
+  width: 1em;
+  height: 1em;
+  border: 1px solid var(--tertiary);
+}
+
 .site-nav a[aria-current="page"],
 .site-nav a:hover {
   color: var(--inverse);
@@ -40,8 +48,10 @@
   text-decoration: none;
 }
 
-.site-nav {
-  position: relative;
+.site-nav .site-nav__left a:first-of-type[aria-current="page"]
+.site-nav .site-nav__left a:first-of-type:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .site-nav__toggle {
