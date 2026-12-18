@@ -2,12 +2,6 @@ html {
   font-size: 80%;
 }
 
-@media (max-width: 768px) {
-  html {
-    font-size: 75%;
-  }
-}
-
 body {
   font-family: "Fira Mono", monospace;
   line-height: 1.65;
