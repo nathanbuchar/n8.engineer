@@ -48,7 +48,7 @@
   text-decoration: none;
 }
 
-.site-nav .site-nav__left li:first-of-type[aria-current="page"] a
+.site-nav .site-nav__left li:first-of-type a[aria-current="page"],
 .site-nav .site-nav__left li:first-of-type a:hover {
   background-color: var(--accent);
   border-color: var(--accent);
