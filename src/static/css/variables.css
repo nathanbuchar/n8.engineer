@@ -11,15 +11,15 @@
   --secondary: var(--dark-secondary);
   --tertiary: var(--dark-tertiary);
   --text: var(--dark-text);
-  --text-inverse: var(--dark-text-inverse);
-  --emphasis: var(--dark-emphasis);
+  --inverse: var(--dark-inverse);
 }
 
 /* @media (prefers-color-scheme: dark) {
   :root {
     --primary: var(--dark-primary);
     --secondary: var(--dark-secondary);
+    --tertiary: var(--dark-tertiary);
     --text: var(--dark-text);
-    --emphasis: var(--dark-emphasis);
+    --inverse: var(--dark-inverse);
   }
 } */
