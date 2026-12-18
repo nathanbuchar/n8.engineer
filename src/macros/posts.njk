@@ -38,9 +38,6 @@
                 {%- endfor -%}
               </ul>
             {%- endif -%}
-            {% if not preview and fields.blogPost -%}
-              <a class="naked" title="Markdown version" href="{{ fields.url }}.md">.md</a>
-            {% endif %}
           </div>
         {% endif %}
       </header>
