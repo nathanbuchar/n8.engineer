@@ -35,8 +35,8 @@
 
 .site-nav a[aria-current="page"],
 .site-nav a:hover {
-  color: var(--primary);
-  background-color: var(--inverse);
+  color: var(--inverse);
+  background-color: var(--accent);
   text-decoration: none;
 }
 
