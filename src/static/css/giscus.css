@@ -260,7 +260,7 @@ main,
 }
 
 .gsc-comment-author-avatar .link-primary {
-  color: var(--secondary) !important;
+  color: var(--text) !important;
   text-decoration: none !important;
   transition: none !important;
   font-weight: normal !important;
@@ -284,7 +284,7 @@ main,
 /* Links inside comments get the same treatment: [text], inverted on hover.
    Skips image links and GitHub's heading anchors. */
 .gsc-comment-content a:not(.anchor):not(:has(img)) {
-  color: var(--secondary) !important;
+  color: var(--text) !important;
   background: transparent;
   text-decoration: none !important;
   transition: none !important;
