@@ -70,3 +70,9 @@
   position: absolute;
   inset: -12px;
 }
+
+@media (max-width: 768px) {
+  .site-nav .site-nav__left {
+    column-gap: 1ch;
+  }
+}
