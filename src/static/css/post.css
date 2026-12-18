@@ -13,7 +13,7 @@
 .post.pinned .post__title:before {
   content: '★';
   font-size: large;
-  color: var(--text);
+  color: var(--accent);
   line-height: 0;
 }
 
