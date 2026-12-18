@@ -85,12 +85,12 @@
   margin-top: 64px;
   margin-bottom: 32px;
   margin-left: -6px;
-  color: var(--inverse);
 }
 
 .markdown .big > * {
   font-size: 10em;
   line-height: 0.85;
+  color: var(--inverse);
 }
 
 @media (max-width: 768px) {
