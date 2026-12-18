@@ -34,7 +34,7 @@
   color: var(--text);
 }
 
-.site-nav .site-nav__left a:first-of-type {
+.site-nav .site-nav__left li:first-of-type a {
   display: block;
   width: 1em;
   height: 1em;
@@ -48,8 +48,8 @@
   text-decoration: none;
 }
 
-.site-nav .site-nav__left a:first-of-type[aria-current="page"]
-.site-nav .site-nav__left a:first-of-type:hover {
+.site-nav .site-nav__left li:first-of-type a[aria-current="page"]
+.site-nav .site-nav__left li:first-of-type a:hover {
   background-color: var(--accent);
   border-color: var(--accent);
 }
