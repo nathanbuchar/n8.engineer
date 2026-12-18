@@ -12,7 +12,7 @@
 
 .post:not(.preview) .post__title {
   font-size: 3em;
-  line-height: 0.9em;
+  line-height: 1em;
   margin-bottom: 12px;
   color: var(--inverse);
 }
