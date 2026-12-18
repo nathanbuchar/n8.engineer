@@ -6,10 +6,6 @@
   text-wrap: pretty;
 }
 
-.post h1.post__title {
-  max-width: 32rem;
-}
-
 .post.pinned .post__title:before {
   content: '★';
   font-size: large;
@@ -18,7 +14,10 @@
 }
 
 .post .post__header:has(.post__meta) .post__title {
-  margin-bottom: 0;
+  font-size: 3em;
+  line-height: 0.9em;
+  margin-bottom: 12px;
+  color: var(--inverse);
 }
 
 .post .post__tags {
