@@ -43,14 +43,14 @@
 .site-nav a[aria-current="page"],
 .site-nav a:hover {
   color: var(--inverse);
-  background-color: var(--accent);
+  background-color: var(--primary);
   text-decoration: none;
 }
 
 .site-nav .site-nav__left li:first-of-type a[aria-current="page"],
 .site-nav .site-nav__left li:first-of-type a:hover {
-  background-color: var(--inverse);
-  border-color: var(--primary);
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .site-nav__toggle {
