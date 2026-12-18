@@ -5,10 +5,11 @@
 #wrapper {
   max-width: 540px;
   min-width: 320px;
-  padding: 16px 16px 32px;
+  padding: 1em 1em;
   text-wrap: pretty;
-  margin: 1em auto 0;
+  margin: 2em auto 1em;
   position: relative;
+  border-top: 1em solid black;
   border-left: 1em solid black;
 }
 
