@@ -68,6 +68,10 @@
   word-break: break-all;
 }
 
+.markdown .footnotes-list {
+  row-gap: 0;
+}
+
 .markdown .footnotes-list li::marker {
   font-size: smaller;
 }
