@@ -23,6 +23,6 @@
 
 .page .posts > li:not(:last-child)::after {
   content: '';
-  border-bottom: 1px dotted var(--tertiary);
+  border-bottom: 1px solid var(--tertiary);
   margin: 24px 0;
 }
