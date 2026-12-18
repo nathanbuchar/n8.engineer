@@ -1,10 +1,9 @@
 :root {
-  --dark-primary: #aaa;
+  --dark-primary: #000;
   --dark-secondary: #222;
-  --dark-tertiary: #333;
-  --dark-text: #111;
-  --dark-text-subtle: #444;
-  --dark-emphasis: #000;
+  --dark-tertiary: #555;
+  --dark-text: #ccc;
+  --dark-inverse: #fff;
 }
 
 :root {
@@ -12,7 +11,7 @@
   --secondary: var(--dark-secondary);
   --tertiary: var(--dark-tertiary);
   --text: var(--dark-text);
-  --text-subtle: var(--dark-text-subtle);
+  --text-inverse: var(--dark-text-inverse);
   --emphasis: var(--dark-emphasis);
 }
 
