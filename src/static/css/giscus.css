@@ -58,7 +58,7 @@ main,
 
 .gsc-main a,
 .gsc-main button.link-secondary {
-  color: var(--secondary);
+  color: var(--text);
   text-decoration: none;
 }
 
