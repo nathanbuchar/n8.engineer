@@ -9,6 +9,7 @@
   text-wrap: pretty;
   margin: 1em auto 0;
   position: relative;
+  border-left: 1em solid black;
 }
 
 #wrapper::after {
