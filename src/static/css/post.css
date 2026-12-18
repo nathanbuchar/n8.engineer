@@ -61,6 +61,7 @@
   overflow: hidden;
   hyphens: auto;
   font-style: italic;
-  color: var(--tertiary);
+  color: var(--text);
   margin: 8px 0 0;
+  opacity: 0.45;
 }
