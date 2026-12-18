@@ -39,8 +39,6 @@ main,
 
 .gsc-main {
   font-family: "Fira Mono", monospace;
-  font-size: 1rem !important;
-  line-height: 1.75;
   color: var(--text);
   background: var(--primary);
 
@@ -76,8 +74,6 @@ main,
   color: var(--emphasis);
   text-align: left;
   margin-top: 32px;
-  font-size: 1rem;
-  line-height: 1.75;
 }
 
 .gsc-comments-count-separator,
@@ -106,8 +102,6 @@ main,
   margin: 0;
   border-radius: 0;
   border: none;
-  font-size: 1rem;
-  line-height: 1.75;
 }
 
 .gsc-comment-box-textarea {
@@ -149,8 +143,6 @@ main,
 }
 
 .gsc-comment-box-bottom button.link-secondary {
-  font-size: 1rem !important;
-  line-height: 1.75 !important;
   padding: 0 4px;
   border: none;
   background: transparent;
@@ -174,8 +166,6 @@ main,
 .gsc-comment-box-buttons .btn {
   border-radius: 0 !important;
   border: none !important;
-  font-size: 1rem !important;
-  line-height: 1.75 !important;
   padding: 0 4px;
   text-decoration: none;
   transition: none !important;
@@ -204,8 +194,6 @@ main,
 .gsc-comment,
 .gsc-comment *:not(pre):not(code) {
   border: none;
-  font-size: 1rem;
-  line-height: 1.75;
 }
 
 .gsc-comment pre,
