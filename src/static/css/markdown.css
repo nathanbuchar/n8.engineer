@@ -81,35 +81,25 @@
   cursor: pointer;
 }
 
-.markdown .xlarge {
+.markdown .big {
   margin-top: 64px;
   margin-bottom: 32px;
   margin-left: -6px;
 }
 
-.markdown .xlarge > * {
+.markdown .big > * {
   font-size: 10em;
   line-height: 0.85;
 }
 
-.markdown .large > * {
-  font-size: 1.3em;
-  line-height: 1.5;
-}
-
 @media (max-width: 768px) {
-  .markdown .xlarge {
+  .markdown .big {
     margin-top: 48px;
     margin-bottom: 20px;
     margin-left: -4px;
   }
   
-  .markdown .xlarge > * {
+  .markdown .big > * {
     font-size: 8.1em;
-  }
-
-  .markdown .large > * {
-    font-size: 1.2em;
-    line-height: 1.4;
   }
 }
