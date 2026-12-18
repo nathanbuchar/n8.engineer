@@ -48,7 +48,7 @@ h3:not(.naked)::before {
 }
 
 strong {
-  color: var(--text);
+  color: var(--inverse);
 }
 
 a {
