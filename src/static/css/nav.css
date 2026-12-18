@@ -27,6 +27,10 @@
   column-gap: 1.5ch;
 }
 
+.site-nav .site-nav__right {
+  padding-right: 0.6em;
+}
+
 .site-nav a {
   padding-left: 4px;
   padding-right: 4px;
