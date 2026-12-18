@@ -45,7 +45,7 @@
 
 .post .post__meta > *:not(:last-child)::after {
   content: "\00a0· ";
-  color: var(--tertiary);
+  color: var(--text);
 }
 
 .post .post__hero {
