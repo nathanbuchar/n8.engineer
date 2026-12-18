@@ -55,7 +55,7 @@
 }
 
 .site-nav .site-nav__left li:first-of-type a:hover {
-  transform: rotate(90deg);
+  transform: rotateZ(90deg);
 }
 
 .site-nav__toggle {
