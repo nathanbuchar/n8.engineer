@@ -12,7 +12,7 @@
 {% endmacro %}
 
 {% macro post(fields, preview = false) %}
-  <article class="post {{ "pinned" if preview and fields.pinned }}">
+  <article class="post {{ "pinned" if preview and fields.pinned }} {{ "preview" if preview }}">
     {% if fields.title %}
       <header class="post__header">
         {% if preview %}

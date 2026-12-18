@@ -2,6 +2,10 @@
   margin-bottom: 8px;
 }
 
+.post .post__header:has(.post__meta) .post__title {
+  margin-bottom: 0;
+}
+
 .post .post__title {
   text-wrap: pretty;
 }
@@ -13,7 +17,7 @@
   line-height: 0;
 }
 
-.post .post__header:has(.post__meta) .post__title {
+.post:not(.preview) .post__title {
   font-size: 3em;
   line-height: 0.9em;
   margin-bottom: 12px;
