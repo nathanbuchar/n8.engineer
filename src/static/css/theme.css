@@ -92,7 +92,7 @@ button:not(.naked):not(:has(img)):hover::after {
 hr {
   border: none;
   height: 0;
-  border-top: 1.5px solid var(--tertiary);
+  border-top: 1px solid var(--tertiary);
   margin: 48px 0;
 }
 
