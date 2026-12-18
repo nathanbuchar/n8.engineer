@@ -4,11 +4,10 @@
 }
 
 .page .page-header h1 {
-  max-width: 32rem;
-}
-
-.page h1 sup {
-  font-weight: normal;
+  font-size: 3em;
+  line-height: 0.9em;
+  margin-bottom: 12px;
+  color: var(--inverse);
 }
 
 .page .comments .giscuss {
