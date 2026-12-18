@@ -5,7 +5,7 @@
 #wrapper {
   max-width: 540px;
   min-width: 320px;
-  padding: 2em 1em;
+  padding: 2em 1em 4em;
   text-wrap: pretty;
   margin: 0 auto;
   position: relative;
