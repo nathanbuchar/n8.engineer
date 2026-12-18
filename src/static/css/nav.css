@@ -39,6 +39,7 @@
   width: 1em;
   height: 1em;
   border: 1px solid var(--tertiary);
+  text-decoration: none;
 }
 
 .site-nav a[aria-current="page"],
@@ -50,8 +51,8 @@
 
 .site-nav .site-nav__left li:first-of-type a[aria-current="page"],
 .site-nav .site-nav__left li:first-of-type a:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--inverse);
+  border-color: var(--primary);
 }
 
 .site-nav__toggle {
