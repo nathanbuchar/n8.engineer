@@ -4,6 +4,7 @@
   --dark-tertiary: #555;
   --dark-text: #bbb;
   --dark-inverse: #fff;
+  --dark-accent: #f03b11;
 }
 
 :root {
@@ -12,6 +13,7 @@
   --tertiary: var(--dark-tertiary);
   --text: var(--dark-text);
   --inverse: var(--dark-inverse);
+  --accent: var(--dark-accent);
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -21,5 +23,6 @@
     --tertiary: var(--dark-tertiary);
     --text: var(--dark-text);
     --inverse: var(--dark-inverse);
+    --accent: var(--dark-accent);
   }
 } */
